@@ -1,0 +1,2 @@
+G:\MinGW\mingw64\bin\ar.exe qc libsoul_event.a CMakeFiles/soul_event.dir/soul_event_autogen/mocs_compilation.cpp.obj CMakeFiles/soul_event.dir/src/soul/event/event_bus.cpp.obj CMakeFiles/soul_event.dir/src/soul/event/subscription.cpp.obj CMakeFiles/soul_event.dir/src/soul/event/qt_signal_adapter.cpp.obj
+G:\MinGW\mingw64\bin\ranlib.exe libsoul_event.a

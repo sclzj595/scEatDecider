@@ -1,0 +1,260 @@
+.location-bar {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background-color: #1A1F2E;
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.location-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}
+
+.location-info {
+  flex: 1;
+}
+
+.location-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.location-coord {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 4rpx;
+}
+
+.refresh-btn {
+  font-size: 32rpx;
+  padding: 16rpx;
+}
+
+.filter-section {
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  margin-bottom: 24rpx;
+}
+
+.filter-row {
+  margin-bottom: 24rpx;
+}
+
+.filter-row:last-child {
+  margin-bottom: 0;
+}
+
+.filter-label {
+  display: block;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 16rpx;
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.filter-option {
+  padding: 16rpx 28rpx;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 9999rpx;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+}
+
+.filter-option.active {
+  background-color: rgba(255, 107, 53, 0.2);
+  color: #FF6B35;
+  border-color: #FF6B35;
+}
+
+.filter-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 28rpx;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #FFFFFF;
+}
+
+.picker-arrow {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.lottery-section {
+  margin-bottom: 24rpx;
+}
+
+.lottery-empty {
+  background: linear-gradient(135deg, #1A1F2E 0%, #252B3C 100%);
+  border-radius: 32rpx;
+  padding: 64rpx 32rpx;
+  text-align: center;
+}
+
+.lottery-icon {
+  font-size: 120rpx;
+  margin-bottom: 24rpx;
+}
+
+.lottery-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 16rpx;
+}
+
+.lottery-desc {
+  display: block;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 40rpx;
+}
+
+.lottery-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 400rpx;
+}
+
+.spinner-inline {
+  width: 36rpx;
+  height: 36rpx;
+  border: 3rpx solid rgba(255, 255, 255, 0.3);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.result-card {
+  background: linear-gradient(135deg, #1A1F2E 0%, #252B3C 100%);
+  border: 2rpx solid rgba(255, 107, 53, 0.3);
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.result-badge {
+  font-size: 28rpx;
+  color: #FFC107;
+  font-weight: 600;
+}
+
+.result-count {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.result-name {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 20rpx;
+}
+
+.result-info {
+  display: flex;
+  gap: 32rpx;
+  margin-bottom: 20rpx;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.info-icon {
+  font-size: 28rpx;
+}
+
+.result-tags {
+  margin-bottom: 20rpx;
+}
+
+.result-desc {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+  margin-bottom: 32rpx;
+}
+
+.result-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.action-secondary {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+  border: 2rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.action-primary {
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8A5C 100%);
+  color: #FFFFFF;
+}
+
+.action-btn:active {
+  transform: scale(0.98);
+}
+
+.share-section {
+  text-align: center;
+}
+
+.share-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 8rpx;
+}
+
+.share-desc {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 24rpx;
+}
+
+.share-btn {
+  width: 100%;
+  max-width: 300rpx;
+}

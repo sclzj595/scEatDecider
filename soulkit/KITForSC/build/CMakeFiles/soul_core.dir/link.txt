@@ -1,0 +1,2 @@
+G:\MinGW\mingw64\bin\ar.exe qc libsoul_core.a CMakeFiles/soul_core.dir/soul_core_autogen/mocs_compilation.cpp.obj CMakeFiles/soul_core.dir/src/soul/core/version.cpp.obj CMakeFiles/soul_core.dir/src/soul/core/time.cpp.obj CMakeFiles/soul_core.dir/src/soul/core/uuid.cpp.obj CMakeFiles/soul_core.dir/src/soul/core/environment.cpp.obj CMakeFiles/soul_core.dir/src/soul/core/platform.cpp.obj CMakeFiles/soul_core.dir/src/soul/core/application.cpp.obj
+G:\MinGW\mingw64\bin\ranlib.exe libsoul_core.a

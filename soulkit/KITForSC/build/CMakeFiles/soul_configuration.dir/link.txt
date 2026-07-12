@@ -1,0 +1,2 @@
+G:\MinGW\mingw64\bin\ar.exe qc libsoul_configuration.a CMakeFiles/soul_configuration.dir/soul_configuration_autogen/mocs_compilation.cpp.obj CMakeFiles/soul_configuration.dir/src/soul/configuration/json_configuration.cpp.obj CMakeFiles/soul_configuration.dir/src/soul/configuration/ini_configuration.cpp.obj CMakeFiles/soul_configuration.dir/src/soul/configuration/config_schema.cpp.obj CMakeFiles/soul_configuration.dir/src/soul/configuration/config.cpp.obj
+G:\MinGW\mingw64\bin\ranlib.exe libsoul_configuration.a

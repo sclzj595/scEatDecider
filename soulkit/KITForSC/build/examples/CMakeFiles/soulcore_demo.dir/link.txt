@@ -1,0 +1,3 @@
+G:\Cmake\bin\cmake.exe -E rm -f CMakeFiles\soulcore_demo.dir/objects.a
+G:\MinGW\mingw64\bin\ar.exe qc CMakeFiles\soulcore_demo.dir/objects.a @CMakeFiles\soulcore_demo.dir\objects1.rsp
+G:\MinGW\mingw64\bin\c++.exe -Wl,--whole-archive CMakeFiles\soulcore_demo.dir/objects.a -Wl,--no-whole-archive -o soulcore_demo.exe -Wl,--out-implib,libsoulcore_demo.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\soulcore_demo.dir\linkLibs.rsp

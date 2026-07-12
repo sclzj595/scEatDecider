@@ -1,0 +1,113 @@
+<view class="container">
+  <view class="location-bar">
+    <view class="location-icon">📍</view>
+    <view class="location-info">
+      <text class="location-name">{{locationName || '定位中...'}}</text>
+      <text class="location-coord">{{locationStr}}</text>
+    </view>
+    <view class="refresh-btn" bindtap="refreshLocation">🔄</view>
+  </view>
+
+  <view class="filter-section card">
+    <view class="section-title">
+      <text class="text-primary">筛选条件</text>
+    </view>
+    
+    <view class="filter-row">
+      <text class="filter-label">距离</text>
+      <view class="filter-options">
+        <view 
+          wx:for="{{distanceOptions}}" 
+          wx:key="value"
+          class="filter-option {{preferences.maxDistance === item.value ? 'active' : ''}}"
+          bindtap="setDistance"
+          data-value="{{item.value}}"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view class="filter-row">
+      <text class="filter-label">预算</text>
+      <view class="filter-options">
+        <view 
+          wx:for="{{budgetOptions}}" 
+          wx:key="value"
+          class="filter-option {{preferences.maxPrice === item.value ? 'active' : ''}}"
+          bindtap="setBudget"
+          data-value="{{item.value}}"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view class="filter-row">
+      <text class="filter-label">菜系</text>
+      <picker mode="selector" range="{{categoryOptions}}" bindchange="onCategoryChange">
+        <view class="filter-picker">
+          <text>{{preferences.category || '全部'}}</text>
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="lottery-section">
+    <view wx:if="{{!currentPoi}}" class="lottery-empty">
+      <view class="lottery-icon">🎲</view>
+      <text class="lottery-title">今天吃什么？</text>
+      <text class="lottery-desc">点击下方按钮，让我来帮你决定！</text>
+      <view class="lottery-btn btn-primary" bindtap="startLottery" disabled="{{isSpinning}}">
+        <view wx:if="{{isSpinning}}" class="spinner-inline"></view>
+        <text>{{isSpinning ? '抽奖中...' : '开始抽'}}</text>
+      </view>
+    </view>
+
+    <view wx:else class="result-card card">
+      <view class="result-header">
+        <text class="result-badge">🎉 恭喜你</text>
+        <text class="result-count">剩余 {{remainingCount}} 家</text>
+      </view>
+      
+      <view class="result-name">{{currentPoi.name}}</view>
+      
+      <view class="result-info">
+        <view class="info-item">
+          <text class="info-icon">⭐</text>
+          <text>{{currentPoi.rating}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-icon">📍</text>
+          <text>{{currentPoi.distance}}m</text>
+        </view>
+        <view class="info-item">
+          <text class="info-icon">💰</text>
+          <text>{{currentPoi.price}}/人</text>
+        </view>
+      </view>
+
+      <view class="result-tags">
+        <view wx:for="{{currentPoi.tags}}" wx:key="index" class="tag tag-primary">{{item}}</view>
+      </view>
+
+      <view class="result-desc">{{currentPoi.description}}</view>
+
+      <view class="result-actions">
+        <view class="action-btn action-secondary" bindtap="redraw">
+          <text>换一家</text>
+        </view>
+        <view class="action-btn action-primary" bindtap="navigate">
+          <text>导航去这里</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="share-section card">
+    <text class="share-title">分享给朋友</text>
+    <text class="share-desc">一起决定今天吃什么！</text>
+    <button class="share-btn btn-secondary" open-type="share">立即分享</button>
+  </view>
+</view>

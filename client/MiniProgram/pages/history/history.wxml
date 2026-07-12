@@ -1,0 +1,53 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">历史记录</text>
+    <text class="page-count">共 {{historyList.length}} 条</text>
+  </view>
+
+  <view wx:if="{{historyList.length === 0}}" class="empty-state">
+    <view class="empty-icon">📋</view>
+    <text class="empty-title">暂无历史记录</text>
+    <text class="empty-desc">快去抽一次吧！</text>
+  </view>
+
+  <view wx:else class="history-list">
+    <view wx:for="{{historyList}}" wx:key="id" class="history-item card">
+      <view class="history-main">
+        <view class="history-info">
+          <text class="history-name">{{item.poiName}}</text>
+          <text class="history-time">{{item.createTime}}</text>
+        </view>
+        <view class="history-rating">
+          <view 
+            class="rating-btn {{item.feedback === 'LIKE' ? 'liked' : ''}}" 
+            bindtap="submitFeedback"
+            data-id="{{item.id}}"
+            data-type="LIKE"
+          >
+            👍
+          </view>
+          <view 
+            class="rating-btn {{item.feedback === 'DISLIKE' ? 'disliked' : ''}}" 
+            bindtap="submitFeedback"
+            data-id="{{item.id}}"
+            data-type="DISLIKE"
+          >
+            👎
+          </view>
+        </view>
+      </view>
+      <view class="history-tags">
+        <view wx:for="{{item.tags}}" wx:key="index" class="tag tag-primary">{{item}}</view>
+      </view>
+      <view class="history-meta">
+        <text class="meta-item">⭐ {{item.rating}}</text>
+        <text class="meta-item">📍 {{item.distance}}m</text>
+        <text class="meta-item">💰 {{item.price}}/人</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{historyList.length > 0}}" class="clear-section">
+    <button class="clear-btn" bindtap="clearHistory">清空历史</button>
+  </view>
+</view>

@@ -1,0 +1,4 @@
+G:/GitLocal/scEatDecider/client/Qt/build/CMakeFiles/EatDecider-Qt.dir
+G:/GitLocal/scEatDecider/client/Qt/build/CMakeFiles/edit_cache.dir
+G:/GitLocal/scEatDecider/client/Qt/build/CMakeFiles/rebuild_cache.dir
+G:/GitLocal/scEatDecider/client/Qt/build/CMakeFiles/EatDecider-Qt_autogen.dir

@@ -1,0 +1,4 @@
+network_example_autogen/timestamp: \
+	F:/CODE/Qt_forNoVS/KITForSC/examples/CMakeLists.txt \
+	F:/CODE/Qt_forNoVS/KITForSC/examples/network_example.cpp \
+	G:/Cmake/bin/cmake.exe

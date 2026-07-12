@@ -1,0 +1,103 @@
+{
+	"AUTOGEN_COMMAND_LINE_LENGTH_MAX" : 32000,
+	"BUILD_DIR" : "F:/CODE/Qt_forNoVS/KITForSC/build/examples/soulcore_demo_autogen",
+	"CMAKE_BINARY_DIR" : "F:/CODE/Qt_forNoVS/KITForSC/build",
+	"CMAKE_CURRENT_BINARY_DIR" : "F:/CODE/Qt_forNoVS/KITForSC/build/examples",
+	"CMAKE_CURRENT_SOURCE_DIR" : "F:/CODE/Qt_forNoVS/KITForSC/examples",
+	"CMAKE_EXECUTABLE" : "G:/Cmake/bin/cmake.exe",
+	"CMAKE_LIST_FILES" : [ "F:/CODE/Qt_forNoVS/KITForSC/examples/CMakeLists.txt" ],
+	"CMAKE_SOURCE_DIR" : "F:/CODE/Qt_forNoVS/KITForSC",
+	"CROSS_CONFIG" : false,
+	"DEP_FILE" : "F:/CODE/Qt_forNoVS/KITForSC/build/examples/soulcore_demo_autogen/deps",
+	"DEP_FILE_RULE_NAME" : "soulcore_demo_autogen/timestamp",
+	"HEADERS" : [],
+	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
+	"INCLUDE_DIR" : "F:/CODE/Qt_forNoVS/KITForSC/build/examples/soulcore_demo_autogen/include",
+	"MOC_COMPILATION_FILE" : "F:/CODE/Qt_forNoVS/KITForSC/build/examples/soulcore_demo_autogen/mocs_compilation.cpp",
+	"MOC_DEFINITIONS" : 
+	[
+		"MINGW_HAS_SECURE_API=1",
+		"QT_CORE_LIB",
+		"QT_GUI_LIB",
+		"QT_NETWORK_LIB",
+		"QT_NO_DEBUG",
+		"QT_SQL_LIB",
+		"QT_WEBSOCKETS_LIB",
+		"QT_WIDGETS_LIB",
+		"QT_XML_LIB",
+		"UNICODE",
+		"WIN32",
+		"WIN64",
+		"_ENABLE_EXTENDED_ALIGNED_STORAGE",
+		"_UNICODE",
+		"_WIN64"
+	],
+	"MOC_DEPEND_FILTERS" : 
+	[
+		[
+			"Q_PLUGIN_METADATA",
+			"[\n][ \t]*Q_PLUGIN_METADATA[ \t]*\\([^\\)]*FILE[ \t]*\"([^\"]+)\""
+		]
+	],
+	"MOC_INCLUDES" : 
+	[
+		"F:/CODE/Qt_forNoVS/KITForSC/build/examples",
+		"F:/CODE/Qt_forNoVS/KITForSC/examples",
+		"F:/CODE/Qt_forNoVS/KITForSC/include",
+		"F:/IDE.2/QT/6.5.3/mingw_64/include/QtCore",
+		"F:/IDE.2/QT/6.5.3/mingw_64/include",
+		"F:/IDE.2/QT/6.5.3/mingw_64/mkspecs/win32-g++",
+		"F:/IDE.2/QT/6.5.3/mingw_64/include/QtWidgets",
+		"F:/IDE.2/QT/6.5.3/mingw_64/include/QtGui",
+		"F:/IDE.2/QT/6.5.3/mingw_64/include/QtXml",
+		"F:/IDE.2/QT/6.5.3/mingw_64/include/QtNetwork",
+		"F:/IDE.2/QT/6.5.3/mingw_64/include/QtWebSockets",
+		"F:/IDE.2/QT/6.5.3/mingw_64/include/QtSql",
+		"G:/MinGW/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++",
+		"G:/MinGW/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/x86_64-w64-mingw32",
+		"G:/MinGW/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/backward",
+		"G:/MinGW/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include",
+		"G:/MinGW/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include-fixed",
+		"G:/MinGW/mingw64/x86_64-w64-mingw32/include"
+	],
+	"MOC_MACRO_NAMES" : 
+	[
+		"Q_OBJECT",
+		"Q_GADGET",
+		"Q_NAMESPACE",
+		"Q_NAMESPACE_EXPORT",
+		"Q_GADGET_EXPORT"
+	],
+	"MOC_OPTIONS" : [],
+	"MOC_PATH_PREFIX" : false,
+	"MOC_PREDEFS_CMD" : 
+	[
+		"G:/MinGW/mingw64/bin/c++.exe",
+		"-std=gnu++17",
+		"-dM",
+		"-E",
+		"-c",
+		"G:/Cmake/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp"
+	],
+	"MOC_PREDEFS_FILE" : "F:/CODE/Qt_forNoVS/KITForSC/build/examples/soulcore_demo_autogen/moc_predefs.h",
+	"MOC_RELAXED_MODE" : false,
+	"MOC_SKIP" : 
+	[
+		"F:/CODE/Qt_forNoVS/KITForSC/build/examples/logger_example_autogen/mocs_compilation.cpp",
+		"F:/CODE/Qt_forNoVS/KITForSC/build/examples/network_example_autogen/mocs_compilation.cpp"
+	],
+	"MULTI_CONFIG" : false,
+	"PARALLEL" : 14,
+	"PARSE_CACHE_FILE" : "F:/CODE/Qt_forNoVS/KITForSC/build/examples/CMakeFiles/soulcore_demo_autogen.dir/ParseCache.txt",
+	"QT_MOC_EXECUTABLE" : "F:/IDE.2/QT/6.5.3/mingw_64/./bin/moc.exe",
+	"QT_UIC_EXECUTABLE" : "",
+	"QT_VERSION_MAJOR" : 6,
+	"QT_VERSION_MINOR" : 5,
+	"SETTINGS_FILE" : "F:/CODE/Qt_forNoVS/KITForSC/build/examples/CMakeFiles/soulcore_demo_autogen.dir/AutogenUsed.txt",
+	"SOURCES" : 
+	[
+		[ "F:/CODE/Qt_forNoVS/KITForSC/examples/main.cpp", "Mu", null ]
+	],
+	"USE_BETTER_GRAPH" : false,
+	"VERBOSITY" : 0
+}

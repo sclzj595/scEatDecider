@@ -1,0 +1,98 @@
+<view class="container">
+  <view class="settings-section card">
+    <view class="section-header">
+      <text class="section-title">偏好设置</text>
+    </view>
+    
+    <view class="settings-item">
+      <text class="item-label">默认距离范围</text>
+      <picker mode="selector" range="{{distanceLabels}}" bindchange="onDistanceChange">
+        <view class="item-value">
+          <text>{{distanceLabels[distanceIndex]}}</text>
+          <text class="item-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="settings-item">
+      <text class="item-label">默认预算</text>
+      <picker mode="selector" range="{{budgetLabels}}" bindchange="onBudgetChange">
+        <view class="item-value">
+          <text>{{budgetLabels[budgetIndex]}}</text>
+          <text class="item-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="settings-item">
+      <text class="item-label">默认菜系</text>
+      <picker mode="selector" range="{{categoryOptions}}" bindchange="onCategoryChange">
+        <view class="item-value">
+          <text>{{categoryOptions[categoryIndex]}}</text>
+          <text class="item-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="settings-section card">
+    <view class="section-header">
+      <text class="section-title">关于</text>
+    </view>
+    
+    <view class="settings-item">
+      <text class="item-label">版本号</text>
+      <text class="item-value">{{version}}</text>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="settings-item clickable" bindtap="checkUpdate">
+      <text class="item-label">检查更新</text>
+      <text class="item-value">
+        <text>检查中...</text>
+        <text class="item-arrow">›</text>
+      </text>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="settings-item clickable" bindtap="showAbout">
+      <text class="item-label">关于 EatDecider</text>
+      <text class="item-value">
+        <text class="item-arrow">›</text>
+      </text>
+    </view>
+  </view>
+
+  <view class="settings-section card">
+    <view class="section-header">
+      <text class="section-title">数据管理</text>
+    </view>
+    
+    <view class="settings-item clickable" bindtap="clearCache">
+      <text class="item-label">清除缓存</text>
+      <text class="item-value">
+        <text class="item-arrow">›</text>
+      </text>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="settings-item clickable" bindtap="exportData">
+      <text class="item-label">导出数据</text>
+      <text class="item-value">
+        <text class="item-arrow">›</text>
+      </text>
+    </view>
+  </view>
+
+  <view class="footer">
+    <text class="footer-text">EatDecider - 今天吃什么</text>
+    <text class="footer-copyright">© 2026 All Rights Reserved</text>
+  </view>
+</view>

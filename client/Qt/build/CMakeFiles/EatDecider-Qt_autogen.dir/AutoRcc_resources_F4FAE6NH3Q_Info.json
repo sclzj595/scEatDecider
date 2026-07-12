@@ -1,0 +1,22 @@
+{
+	"BUILD_DIR" : "G:/GitLocal/scEatDecider/client/Qt/build/EatDecider-Qt_autogen",
+	"CMAKE_BINARY_DIR" : "G:/GitLocal/scEatDecider/client/Qt/build",
+	"CMAKE_CURRENT_BINARY_DIR" : "G:/GitLocal/scEatDecider/client/Qt/build",
+	"CMAKE_CURRENT_SOURCE_DIR" : "G:/GitLocal/scEatDecider/client/Qt",
+	"CMAKE_SOURCE_DIR" : "G:/GitLocal/scEatDecider/client/Qt",
+	"CROSS_CONFIG" : false,
+	"GENERATOR" : "MinGW Makefiles",
+	"INCLUDE_DIR" : "G:/GitLocal/scEatDecider/client/Qt/build/EatDecider-Qt_autogen/include",
+	"INPUTS" : [ "G:/GitLocal/scEatDecider/client/Qt/src/resources/style.qss" ],
+	"LOCK_FILE" : "G:/GitLocal/scEatDecider/client/Qt/build/CMakeFiles/EatDecider-Qt_autogen.dir/AutoRcc_resources_F4FAE6NH3Q_Lock.lock",
+	"MULTI_CONFIG" : false,
+	"OPTIONS" : [ "--no-zstd", "-name", "resources" ],
+	"OUTPUT_CHECKSUM" : "F4FAE6NH3Q",
+	"OUTPUT_NAME" : "qrc_resources.cpp",
+	"RCC_EXECUTABLE" : "F:/IDE.2/QT/6.5.3/mingw_64/./bin/rcc.exe",
+	"RCC_LIST_OPTIONS" : [ "--list" ],
+	"SETTINGS_FILE" : "G:/GitLocal/scEatDecider/client/Qt/build/CMakeFiles/EatDecider-Qt_autogen.dir/AutoRcc_resources_F4FAE6NH3Q_Used.txt",
+	"SOURCE" : "G:/GitLocal/scEatDecider/client/Qt/src/resources/resources.qrc",
+	"USE_BETTER_GRAPH" : false,
+	"VERBOSITY" : 0
+}

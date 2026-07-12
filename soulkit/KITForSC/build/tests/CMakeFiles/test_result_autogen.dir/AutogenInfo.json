@@ -1,0 +1,125 @@
+{
+	"AUTOGEN_COMMAND_LINE_LENGTH_MAX" : 32000,
+	"BUILD_DIR" : "F:/CODE/Qt_forNoVS/KITForSC/build/tests/test_result_autogen",
+	"CMAKE_BINARY_DIR" : "F:/CODE/Qt_forNoVS/KITForSC/build",
+	"CMAKE_CURRENT_BINARY_DIR" : "F:/CODE/Qt_forNoVS/KITForSC/build/tests",
+	"CMAKE_CURRENT_SOURCE_DIR" : "F:/CODE/Qt_forNoVS/KITForSC/tests",
+	"CMAKE_EXECUTABLE" : "G:/Cmake/bin/cmake.exe",
+	"CMAKE_LIST_FILES" : 
+	[
+		"F:/CODE/Qt_forNoVS/KITForSC/tests/CMakeLists.txt",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/Qt6ConfigVersion.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/Qt6ConfigVersionImpl.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/Qt6Config.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/Qt6ConfigExtras.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/QtPublicCMakeVersionHelpers.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/Qt6Targets.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/Qt6VersionlessTargets.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/QtFeature.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/QtFeatureCommon.cmake",
+		"G:/Cmake/share/cmake-3.31/Modules/CheckCXXCompilerFlag.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/QtPublicAppleHelpers.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/QtPublicFinalizerHelpers.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/QtPublicPluginHelpers.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/QtPublicTargetHelpers.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/QtPublicWalkLibsHelpers.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/QtPublicFindPackageHelpers.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/QtPublicDependencyHelpers.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/QtPublicTestHelpers.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/QtPublicToolHelpers.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/QtPublicCMakeHelpers.cmake",
+		"G:/Cmake/share/cmake-3.31/Modules/CMakeFindDependencyMacro.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6/Qt6Dependencies.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6Test/Qt6TestConfigVersion.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6Test/Qt6TestConfigVersionImpl.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6Test/Qt6TestConfig.cmake",
+		"G:/Cmake/share/cmake-3.31/Modules/CMakeFindDependencyMacro.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6Test/Qt6TestDependencies.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6Test/Qt6TestTargets.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6Test/Qt6TestTargets-relwithdebinfo.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6Test/Qt6TestAdditionalTargetInfo.cmake",
+		"F:/IDE.2/QT/6.5.3/mingw_64/lib/cmake/Qt6Test/Qt6TestVersionlessTargets.cmake"
+	],
+	"CMAKE_SOURCE_DIR" : "F:/CODE/Qt_forNoVS/KITForSC",
+	"CROSS_CONFIG" : false,
+	"DEP_FILE" : "F:/CODE/Qt_forNoVS/KITForSC/build/tests/test_result_autogen/deps",
+	"DEP_FILE_RULE_NAME" : "test_result_autogen/timestamp",
+	"HEADERS" : [],
+	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
+	"INCLUDE_DIR" : "F:/CODE/Qt_forNoVS/KITForSC/build/tests/test_result_autogen/include",
+	"MOC_COMPILATION_FILE" : "F:/CODE/Qt_forNoVS/KITForSC/build/tests/test_result_autogen/mocs_compilation.cpp",
+	"MOC_DEFINITIONS" : 
+	[
+		"MINGW_HAS_SECURE_API=1",
+		"QT_CORE_LIB",
+		"QT_NO_DEBUG",
+		"QT_TESTCASE_BUILDDIR=\"F:/CODE/Qt_forNoVS/KITForSC/build/tests\"",
+		"QT_TESTCASE_SOURCEDIR=\"F:/CODE/Qt_forNoVS/KITForSC/tests\"",
+		"QT_TESTLIB_LIB",
+		"UNICODE",
+		"WIN32",
+		"WIN64",
+		"_ENABLE_EXTENDED_ALIGNED_STORAGE",
+		"_UNICODE",
+		"_WIN64"
+	],
+	"MOC_DEPEND_FILTERS" : 
+	[
+		[
+			"Q_PLUGIN_METADATA",
+			"[\n][ \t]*Q_PLUGIN_METADATA[ \t]*\\([^\\)]*FILE[ \t]*\"([^\"]+)\""
+		]
+	],
+	"MOC_INCLUDES" : 
+	[
+		"F:/CODE/Qt_forNoVS/KITForSC/build/tests",
+		"F:/CODE/Qt_forNoVS/KITForSC/tests",
+		"F:/CODE/Qt_forNoVS/KITForSC/include",
+		"F:/IDE.2/QT/6.5.3/mingw_64/include/QtTest",
+		"F:/IDE.2/QT/6.5.3/mingw_64/include",
+		"F:/IDE.2/QT/6.5.3/mingw_64/include/QtCore",
+		"F:/IDE.2/QT/6.5.3/mingw_64/mkspecs/win32-g++",
+		"G:/MinGW/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++",
+		"G:/MinGW/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/x86_64-w64-mingw32",
+		"G:/MinGW/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/backward",
+		"G:/MinGW/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include",
+		"G:/MinGW/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include-fixed",
+		"G:/MinGW/mingw64/x86_64-w64-mingw32/include"
+	],
+	"MOC_MACRO_NAMES" : 
+	[
+		"Q_OBJECT",
+		"Q_GADGET",
+		"Q_NAMESPACE",
+		"Q_NAMESPACE_EXPORT",
+		"Q_GADGET_EXPORT"
+	],
+	"MOC_OPTIONS" : [],
+	"MOC_PATH_PREFIX" : false,
+	"MOC_PREDEFS_CMD" : 
+	[
+		"G:/MinGW/mingw64/bin/c++.exe",
+		"-std=gnu++17",
+		"-dM",
+		"-E",
+		"-c",
+		"G:/Cmake/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp"
+	],
+	"MOC_PREDEFS_FILE" : "F:/CODE/Qt_forNoVS/KITForSC/build/tests/test_result_autogen/moc_predefs.h",
+	"MOC_RELAXED_MODE" : false,
+	"MOC_SKIP" : [],
+	"MULTI_CONFIG" : false,
+	"PARALLEL" : 14,
+	"PARSE_CACHE_FILE" : "F:/CODE/Qt_forNoVS/KITForSC/build/tests/CMakeFiles/test_result_autogen.dir/ParseCache.txt",
+	"QT_MOC_EXECUTABLE" : "F:/IDE.2/QT/6.5.3/mingw_64/./bin/moc.exe",
+	"QT_UIC_EXECUTABLE" : "",
+	"QT_VERSION_MAJOR" : 6,
+	"QT_VERSION_MINOR" : 5,
+	"SETTINGS_FILE" : "F:/CODE/Qt_forNoVS/KITForSC/build/tests/CMakeFiles/test_result_autogen.dir/AutogenUsed.txt",
+	"SOURCES" : 
+	[
+		[ "F:/CODE/Qt_forNoVS/KITForSC/tests/test_result.cpp", "Mu", null ]
+	],
+	"USE_BETTER_GRAPH" : false,
+	"VERBOSITY" : 0
+}

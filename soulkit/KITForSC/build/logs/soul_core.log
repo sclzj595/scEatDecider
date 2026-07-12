@@ -1,0 +1,8 @@
+[2026-07-08 23:08:23.415][TRACE] This is a trace message
+[2026-07-08 23:08:23.415][DEBUG] This is a debug message
+[2026-07-08 23:08:23.415][INFO] This is an info message
+[2026-07-08 23:08:23.415][WARN] This is a warning message
+[2026-07-08 23:08:23.415][ERROR] This is an error message
+[2026-07-08 23:08:23.416][INFO][Network][connect] Connected to server
+[2026-07-08 23:08:23.416][WARN][Storage][cache] Cache miss for key user_123
+[2026-07-08 23:08:23.416][ERROR][Database][query] Failed to execute query

@@ -1,0 +1,2 @@
+G:\MinGW\mingw64\bin\ar.exe qc libsoul_storage.a CMakeFiles/soul_storage.dir/soul_storage_autogen/mocs_compilation.cpp.obj CMakeFiles/soul_storage.dir/src/soul/storage/memory_storage.cpp.obj CMakeFiles/soul_storage.dir/src/soul/storage/file_storage.cpp.obj CMakeFiles/soul_storage.dir/src/soul/storage/sqlite_database.cpp.obj CMakeFiles/soul_storage.dir/src/soul/storage/cache.cpp.obj CMakeFiles/soul_storage.dir/src/soul/storage/json_serializer.cpp.obj CMakeFiles/soul_storage.dir/src/soul/storage/settings.cpp.obj
+G:\MinGW\mingw64\bin\ranlib.exe libsoul_storage.a

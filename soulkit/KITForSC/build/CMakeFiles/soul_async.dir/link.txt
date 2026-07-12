@@ -1,0 +1,2 @@
+G:\MinGW\mingw64\bin\ar.exe qc libsoul_async.a CMakeFiles/soul_async.dir/soul_async_autogen/mocs_compilation.cpp.obj CMakeFiles/soul_async.dir/src/soul/async/async_runner.cpp.obj CMakeFiles/soul_async.dir/src/soul/async/task.cpp.obj CMakeFiles/soul_async.dir/src/soul/async/dispatcher.cpp.obj CMakeFiles/soul_async.dir/src/soul/async/cancelable_task.cpp.obj CMakeFiles/soul_async.dir/src/soul/async/thread_pool.cpp.obj CMakeFiles/soul_async.dir/src/soul/async/task_runner.cpp.obj
+G:\MinGW\mingw64\bin\ranlib.exe libsoul_async.a

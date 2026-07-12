@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/history/history",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "backgroundColor": "#0A0E17",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#1A1F2E",
+    "navigationBarTitleText": "今天吃什么",
+    "navigationBarTextStyle": "white",
+    "backgroundColorTop": "#0A0E17",
+    "backgroundColorBottom": "#0A0E17"
+  },
+  "tabBar": {
+    "color": "rgba(255,255,255,0.4)",
+    "selectedColor": "#FF6B35",
+    "backgroundColor": "#1A1F2E",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "抽奖",
+        "iconPath": "images/lottery.png",
+        "selectedIconPath": "images/lottery-active.png"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "历史",
+        "iconPath": "images/history.png",
+        "selectedIconPath": "images/history-active.png"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "设置",
+        "iconPath": "images/settings.png",
+        "selectedIconPath": "images/settings-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "需要获取您的位置信息来推荐附近的餐厅"
+    }
+  },
+  "requiredBackgroundModes": ["location"]
+}

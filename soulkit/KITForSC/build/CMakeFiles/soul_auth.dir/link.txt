@@ -1,0 +1,2 @@
+G:\MinGW\mingw64\bin\ar.exe qc libsoul_auth.a CMakeFiles/soul_auth.dir/soul_auth_autogen/mocs_compilation.cpp.obj CMakeFiles/soul_auth.dir/src/soul/auth/auth_manager.cpp.obj CMakeFiles/soul_auth.dir/src/soul/auth/token_manager.cpp.obj CMakeFiles/soul_auth.dir/src/soul/auth/permission.cpp.obj
+G:\MinGW\mingw64\bin\ranlib.exe libsoul_auth.a
