@@ -1,4 +1,4 @@
-# EatDecider 后端详细设计文档
+﻿# EatDecider 后端详细设计文档
 
 文档版本：V1.0  
 最后更新：2026-07-12  
@@ -36,11 +36,11 @@ EatDecider Backend 是一个轻量级决策引擎服务，遵循 **DDD + Clean A
 
 | 组件 | 技术选型 | 版本 | 说明 |
 |------|----------|------|------|
-| 语言 | Java | 17 LTS | 长期支持版本 |
-| 框架 | Spring Boot | 3.2.x | 最新稳定版 |
+| 语言 | Java | 1.8 / 17 | 长期支持版本 |
+| 框架 | Spring Boot | 2.7.6 | 最新稳定版 |
 | ORM | Spring Data JPA | - | 简化数据库操作 |
 | 数据库 | MySQL | 8.0 | 主存储 |
-| 缓存 | Redis | 7.0 | 二级缓存 |
+| 缓存 | Redis | 5.0.14.1 | 二级缓存 |
 | 连接池 | HikariCP | - | 默认连接池 |
 | HTTP 客户端 | RestTemplate / WebClient | - | 调用 Node Provider |
 | JSON | Jackson | - | 序列化/反序列化 |

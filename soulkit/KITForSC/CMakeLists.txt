@@ -369,7 +369,6 @@ target_link_libraries(soul_base PUBLIC
     Qt6::Core
     Qt6::Widgets
     soul_core
-    soul_ui
 )
 
 add_library(soul_logging STATIC

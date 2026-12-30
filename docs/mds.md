@@ -1,4 +1,4 @@
- EatDecider 系统架构设计文档 V1.0
+﻿ EatDecider 系统架构设计文档 V1.0
 文档版本：V1.0
 最后更新：2026-07-05
 状态：✅ 架构定稿
@@ -78,7 +78,7 @@ text
                                 ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │                    INFRASTRUCTURE LAYER                        │
-│        MySQL / Redis / HTTP Client / Cache / Repository        │
+│        MySQL 8.0 / Redis 5.0.14.1 / HTTP Client / Cache / Repository        │
 │                   所有技术细节都在这里                          │
 └─────────────────────────────────────────────────────────────────┘
                                 │
@@ -411,7 +411,7 @@ Code含义
 0成功
 1001参数错误
 1002资源不存在
-1003池已空
+1003决策池已空
 2001Provider 不可用
 2002定位失败
 5000系统内部错误
@@ -422,6 +422,7 @@ GET/api/v1/session/{id}/pool获取决策池状态
 POST/api/v1/session/{id}/draw抽奖
 POST/api/v1/session/{id}/redraw换一家
 POST/api/v1/session/{id}/finish结束会话
+DELETE/api/v1/session/{id}取消会话
 GET/api/v1/history获取历史记录
 POST/api/v1/history/feedback提交反馈
 GET/api/v1/preference获取用户偏好
@@ -720,10 +721,10 @@ text
 总结
 层级技术选型职责
 PresentationQt 6.5.3 / Vue 3 / 小程序UI 渲染、交互
-ApplicationSpring Boot Service业务流程编排
+ApplicationSpring Boot 2.7.6 Service业务流程编排
 DomainPure Java / C++决策引擎核心
-InfrastructureMySQL / Redis / HTTP技术实现
-ProviderNode.js数据适配
+InfrastructureMySQL 8.0 / Redis 5.0.14.1 / HTTP技术实现
+ProviderNode.js 22数据适配
 核心思想：业务逻辑全在 Domain，所有外部依赖都通过接口隔离，真正实现 Clean Architecture。
 
 📋 EatDecider 后端详细设计文档 V1.0
@@ -750,11 +751,11 @@ EatDecider Backend 是一个轻量级决策引擎服务，遵循 DDD + Clean Arc
 ❌ 用户登录（V1）本地偏好优先，未来扩展
 二、技术栈清单
 组件技术选型版本说明
-语言Java17 LTS长期支持版本
-框架Spring Boot3.2.x最新稳定版
+语言Java 1.8 / 17长期支持版本
+框架Spring Boot 2.7.6最新稳定版
 ORMSpring Data JPA-简化数据库操作
 数据库MySQL8.0主存储
-缓存Redis7.0二级缓存
+缓存Redis 5.0.14.1二级缓存
 连接池HikariCP-默认连接池
 HTTP 客户端RestTemplate / WebClient-调用 Node Provider
 JSONJackson-序列化/反序列化
@@ -938,6 +939,7 @@ GET/api/v1/session/{id}/pool获取决策池状态
 POST/api/v1/session/{id}/draw抽奖
 POST/api/v1/session/{id}/redraw换一家
 POST/api/v1/session/{id}/finish结束会话
+DELETE/api/v1/session/{id}取消会话
 DELETE/api/v1/session/{id}取消会话
 GET/api/v1/history获取历史记录
 POST/api/v1/history/feedback提交反馈

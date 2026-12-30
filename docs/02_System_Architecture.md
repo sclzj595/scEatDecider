@@ -1,4 +1,4 @@
-# EatDecider 系统架构设计文档
+﻿# EatDecider 系统架构设计文档
 
 文档版本：V1.0  
 最后更新：2026-07-12  
@@ -107,7 +107,7 @@ EatDecider 本质是一个 **Decision Engine（决策引擎）**，而非传统�
                                 ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │                    INFRASTRUCTURE LAYER                        │
-│        MySQL / Redis / HTTP Client / Cache / Repository        │
+│        MySQL 8.0 / Redis 5.0.14.1 / HTTP Client / Cache / Repository        │
 │                   所有技术细节都在这里                          │
 └─────────────────────────────────────────────────────────────────┘
                                 │
@@ -507,7 +507,7 @@ public class Filter {
 | 0 | 成功 |
 | 1001 | 参数错误 |
 | 1002 | 资源不存在 |
-| 1003 | 池已空 |
+| 1003 | 决策池已空 |
 | 2001 | Provider 不可用 |
 | 2002 | 定位失败 |
 | 5000 | 系统内部错误 |
@@ -521,6 +521,7 @@ public class Filter {
 | POST | /api/v1/session/{id}/draw | 抽奖 |
 | POST | /api/v1/session/{id}/redraw | 换一家 |
 | POST | /api/v1/session/{id}/finish | 结束会话 |
+| DELETE | /api/v1/session/{id} | 取消会话 |
 | GET | /api/v1/history | 获取历史记录 |
 | POST | /api/v1/history/feedback | 提交反馈 |
 | GET | /api/v1/preference | 获取用户偏好 |
@@ -589,7 +590,7 @@ Client          Spring Boot         Node Provider       MySQL
 
 ```
 // POI 数据（按经纬度）
-poi:{lat}:{lng}:{limit} → List<Poi>
+poi:{lat}:{lng}:{dist}:{cat} → List<Poi>
 
 // Session（按 ID）
 session:{sessionId} → DecisionSession
@@ -887,9 +888,9 @@ Client Request
 | 层级 | 技术选型 | 职责 |
 |------|----------|------|
 | Presentation | Qt 6.5.3 / Vue 3 / 小程序 | UI 渲染、交互 |
-| Application | Spring Boot Service | 业务流程编排 |
+| Application | Spring Boot 2.7.6 Service | 业务流程编排 |
 | Domain | Pure Java / C++ | 决策引擎核心 |
-| Infrastructure | MySQL / Redis / HTTP | 技术实现 |
+| Infrastructure | MySQL 8.0 / Redis 5.0.14.1 / HTTP | 技术实现 |
 | Provider | Node.js | 数据适配 |
 
 **核心思想**：业务逻辑全在 Domain，所有外部依赖都通过接口隔离，真正实现 Clean Architecture。
