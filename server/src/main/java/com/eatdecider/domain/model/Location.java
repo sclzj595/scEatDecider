@@ -1,44 +1,17 @@
 package com.eatdecider.domain.model;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Location {
     private double lat;
     private double lng;
 
-    public Location() {}
-
-    public Location(double lat, double lng) {
-        this.lat = lat;
-        this.lng = lng;
-    }
-
-    public double getLat() {
-        return lat;
-    }
-
-    public void setLat(double lat) {
-        this.lat = lat;
-    }
-
-    public double getLng() {
-        return lng;
-    }
-
-    public void setLng(double lng) {
-        this.lng = lng;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Location location = (Location) o;
-        return Double.compare(location.lat, lat) == 0 && Double.compare(location.lng, lng) == 0;
-    }
-
-    @Override
-    public int hashCode() {
-        int result = Double.hashCode(lat);
-        result = 31 * result + Double.hashCode(lng);
-        return result;
+    public boolean isValid() {
+        return lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
     }
 }

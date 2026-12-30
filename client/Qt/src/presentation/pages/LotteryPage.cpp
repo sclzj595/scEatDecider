@@ -2,6 +2,8 @@
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QMessageBox>
+#include <QLabel>
+#include <QPushButton>
 
 namespace eatdecider {
 namespace presentation {

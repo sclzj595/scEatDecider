@@ -1,49 +1,57 @@
 #include "HistoryService.h"
-#include <QDate>
+#include "../../common/utils/Logger.h"
+#include "../../infrastructure/repository/SqliteManager.h"
 
 namespace eatdecider {
 namespace application {
 
-HistoryService::HistoryService(QObject* parent) : QObject(parent) {}
+HistoryService::HistoryService() {}
 
 void HistoryService::init(const QString& dbPath) {
-    m_historyRepository = new infrastructure::HistoryRepository(dbPath);
-    m_historyRepository->init();
+    m_apiClient = new infrastructure::ApiClient("");
+    
+    auto* sqlite = new SqliteManager();
+    sqlite->init(dbPath);
+    m_repository = new infrastructure::HistoryRepository(sqlite);
 }
 
-std::vector<domain::HistoryRecord> HistoryService::getAllHistory() {
-    if (!m_historyRepository) return {};
-    auto result = m_historyRepository->findAll();
-    if (result.isOk()) {
-        return result.unwrap();
-    }
-    return {};
+void HistoryService::getHistory(int page, int limit,
+                               std::function<void(bool, const QList<domain::HistoryRecord>&)> callback)
+{
+    m_apiClient->getHistory([callback](bool success, const QList<domain::HistoryRecord>& records) {
+        callback(success, records);
+    });
 }
 
-std::vector<domain::HistoryRecord> HistoryService::getHistoryByDate(const std::string& date) {
-    if (!m_historyRepository) return {};
-    QDate qDate = QDate::fromString(QString::fromStdString(date), "yyyy-MM-dd");
-    return m_historyRepository->findByDate(qDate);
+void HistoryService::getHistoryById(const QString& id,
+                                   std::function<void(bool, const domain::HistoryRecord&)> callback)
+{
+    Q_UNUSED(id);
+    callback(false, domain::HistoryRecord());
 }
 
-bool HistoryService::saveHistoryRecord(const domain::HistoryRecord& record) {
-    if (!m_historyRepository) return false;
-    return m_historyRepository->save(record);
+void HistoryService::submitFeedback(const QString& historyId, int feedback,
+                                   std::function<void(bool)> callback)
+{
+    m_apiClient->submitFeedback(historyId, static_cast<domain::HistoryRecord::FeedbackType>(feedback), [historyId, feedback, callback](bool success) {
+        if (success) {
+            LOG_INFO(QString("Submitted feedback %1 for history %2").arg(feedback).arg(historyId));
+        } else {
+            LOG_ERROR(QString("Failed to submit feedback for history %1").arg(historyId));
+        }
+        callback(success);
+    });
 }
 
-bool HistoryService::submitFeedback(const std::string& recordId, domain::HistoryRecord::FeedbackType feedback) {
-    if (!m_historyRepository) return false;
-    return m_historyRepository->updateFeedback(recordId, feedback);
+void HistoryService::addRecord(const domain::HistoryRecord& record,
+                              std::function<void(bool)> callback)
+{
+    bool success = m_repository->save(record);
+    callback(success);
 }
 
-bool HistoryService::deleteRecord(const std::string& recordId) {
-    if (!m_historyRepository) return false;
-    return m_historyRepository->remove(recordId);
-}
-
-int HistoryService::count() {
-    if (!m_historyRepository) return 0;
-    return m_historyRepository->count();
+void HistoryService::clearHistory(std::function<void(bool)> callback) {
+    Q_UNUSED(callback);
 }
 
 }

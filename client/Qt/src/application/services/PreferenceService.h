@@ -1,29 +1,28 @@
-#ifndef PREFERENCE_SERVICE_H
-#define PREFERENCE_SERVICE_H
+#ifndef PREFERENCESERVICE_H
+#define PREFERENCESERVICE_H
 
-#include <QObject>
-#include <string>
-#include "../../domain/models/Preference.h"
+#include "IPreferenceService.h"
+#include "../../infrastructure/http/ApiClient.h"
 #include "../../infrastructure/repository/PreferenceRepository.h"
-#include "../ports/IPreferenceService.h"
 
 namespace eatdecider {
 namespace application {
 
-class PreferenceService : public QObject, public IPreferenceService {
-    Q_OBJECT
+class PreferenceService : public IPreferenceService {
 public:
-    explicit PreferenceService(QObject* parent = nullptr);
+    PreferenceService();
+    ~PreferenceService() override = default;
     
     void init(const QString& dbPath);
-    
-    domain::Preference getPreference(const std::string& userId) override;
-    bool savePreference(const domain::Preference& preference) override;
-    bool deletePreference(const std::string& id) override;
-    domain::Preference createDefaultPreference(const std::string& userId) override;
+
+    void getPreference(std::function<void(bool, const domain::Preference&)> callback) override;
+    void updatePreference(const domain::Preference& preference,
+                          std::function<void(bool)> callback) override;
+    void resetPreference(std::function<void(bool)> callback) override;
 
 private:
-    infrastructure::PreferenceRepository* m_preferenceRepository = nullptr;
+    infrastructure::ApiClient* m_apiClient = nullptr;
+    infrastructure::PreferenceRepository* m_repository = nullptr;
 };
 
 }

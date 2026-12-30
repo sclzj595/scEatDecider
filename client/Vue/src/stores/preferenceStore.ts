@@ -11,7 +11,9 @@ const defaultPreference: Preference = {
   defaultCategory: '',
   weightMap: {},
   theme: 'dark',
-  enableNotification: true
+  enableNotification: true,
+  enableLunchReminder: true,
+  enableDinnerReminder: true
 }
 
 export const usePreferenceStore = defineStore('preference', () => {
@@ -45,7 +47,7 @@ export const usePreferenceStore = defineStore('preference', () => {
     }
   }
 
-  function updateLocal(key: keyof Preference, value: Preference[keyof Preference]) {
+  function updateLocal<K extends keyof Preference>(key: K, value: Preference[K]) {
     preference.value[key] = value
     isDirty.value = true
   }

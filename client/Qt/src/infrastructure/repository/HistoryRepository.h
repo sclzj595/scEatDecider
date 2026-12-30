@@ -1,35 +1,30 @@
-#ifndef HISTORY_REPOSITORY_H
-#define HISTORY_REPOSITORY_H
+#ifndef HISTORYREPOSITORY_H
+#define HISTORYREPOSITORY_H
 
-#include <vector>
-#include <string>
-#include <QString>
-#include <QDate>
-#include "soul/base/base_repository.h"
+#include "../../domain/repository/IRepository.h"
 #include "../../domain/models/HistoryRecord.h"
+
+class SqliteManager;
 
 namespace eatdecider {
 namespace infrastructure {
 
-class HistoryRepository : public sc::IRepository<domain::HistoryRecord> {
+class HistoryRepository : public IRepository<domain::HistoryRecord>
+{
 public:
-    HistoryRepository(const QString& dbPath);
-    
-    bool init();
-    sc::Result<domain::HistoryRecord> findById(const std::string& id) override;
-    sc::Result<std::vector<domain::HistoryRecord>> findAll() override;
-    bool save(const domain::HistoryRecord& record) override;
-    bool remove(const std::string& id) override;
-    
-    std::vector<domain::HistoryRecord> findByDate(const QDate& date);
-    bool updateFeedback(const std::string& id, domain::HistoryRecord::FeedbackType feedback);
-    int count();
+    HistoryRepository(SqliteManager* sqlite);
+    ~HistoryRepository() override = default;
+
+    bool save(const domain::HistoryRecord& entity) override;
+    bool remove(const QString& id) override;
+    domain::HistoryRecord findById(const QString& id) override;
+    QList<domain::HistoryRecord> findAll() override;
 
 private:
-    QString m_dbPath;
+    SqliteManager* m_sqlite;
 };
 
 }
 }
 
-#endif
+#endif // HISTORYREPOSITORY_H

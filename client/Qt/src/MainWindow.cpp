@@ -30,12 +30,12 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     initPages();
     
     m_navigationManager = new presentation::NavigationManager(m_stackedWidget);
+    m_navigationBar->setNavigationManager(m_navigationManager);
     
-    connect(m_navigationBar, &presentation::NavigationBar::homeClicked, 
-            m_navigationManager, &presentation::NavigationManager::navigateToHome);
-    connect(m_navigationBar, &presentation::NavigationBar::historyClicked, 
-            m_navigationManager, &presentation::NavigationManager::navigateToHistory);
-    connect(m_navigationBar, &presentation::NavigationBar::settingsClicked, 
+    connect(m_navigationManager, &presentation::NavigationManager::pageChanged, 
+            this, &MainWindow::onPageChanged);
+    
+    connect(m_navigationBar->findChild<QPushButton*>("settingsButton"), &QPushButton::clicked,
             this, [this]() {
         m_settingsDialog = new presentation::SettingsDialog(this);
         m_settingsDialog->setPreferenceViewModel(m_preferenceViewModel);
@@ -43,9 +43,6 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
         delete m_settingsDialog;
         m_settingsDialog = nullptr;
     });
-    
-    connect(m_navigationManager, &presentation::NavigationManager::pageChanged, 
-            this, &MainWindow::onPageChanged);
     
     m_navigationManager->navigateToHome();
 }

@@ -1,4 +1,5 @@
 const app = getApp()
+const { endpoints } = require('../../utils/api.js')
 
 Page({
   data: {
@@ -15,7 +16,7 @@ Page({
 
   async loadHistory() {
     try {
-      const res = await this.request('/history', { method: 'GET' })
+      const res = await endpoints.history.getAll()
       if (res.code === 0) {
         this.setData({ historyList: res.data || [] })
       }
@@ -29,12 +30,9 @@ Page({
     const type = e.currentTarget.dataset.type
 
     try {
-      const res = await this.request('/history/feedback', {
-        method: 'POST',
-        data: {
-          historyId: id,
-          feedbackType: type
-        }
+      const res = await endpoints.history.feedback({
+        recordId: id,
+        feedback: type
       })
 
       if (res.code === 0) {
@@ -56,7 +54,7 @@ Page({
       success: async (res) => {
         if (res.confirm) {
           try {
-            const result = await this.request('/history', { method: 'DELETE' })
+            const result = await endpoints.history.clear()
             if (result.code === 0) {
               this.setData({ historyList: [] })
               wx.showToast({ title: '已清空', icon: 'success' })
@@ -67,28 +65,6 @@ Page({
           }
         }
       }
-    })
-  },
-
-  request(url, options = {}) {
-    return new Promise((resolve, reject) => {
-      wx.request({
-        url: `http://localhost:8080/api/v1${url}`,
-        method: options.method || 'GET',
-        data: options.data || {},
-        header: {
-          'Content-Type': 'application/json',
-          'X-Client': 'MiniProgram'
-        },
-        success: (res) => {
-          if (res.statusCode === 200) {
-            resolve(res.data)
-          } else {
-            reject(new Error(`HTTP ${res.statusCode}`))
-          }
-        },
-        fail: reject
-      })
     })
   }
 })

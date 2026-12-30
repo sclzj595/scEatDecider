@@ -1,51 +1,40 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed, inject } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useLotteryStore } from '@/stores/lotteryStore'
 import NavigationBar from '@/components/common/NavigationBar.vue'
 import ResultCard from '@/components/lottery/ResultCard.vue'
+import LotteryWheel from '@/components/lottery/LotteryWheel.vue'
 
 const router = useRouter()
 const route = useRoute()
 const lotteryStore = useLotteryStore()
 
+const toast = inject<{ showToast: (message: string, type?: 'error' | 'success' | 'warning' | 'info') => void }>('toast')
+
 const showResult = ref(false)
 const showEmpty = ref(false)
-const spinningItems = ref<string[]>([])
 
-const mockNames = ['重庆小面', '麦当劳', '海底捞', '黄焖鸡米饭', '真功夫', '星巴克']
-
-function startSpinningAnimation() {
-  spinningItems.value = []
-  let count = 0
-  const interval = setInterval(() => {
-    if (count >= 15) {
-      clearInterval(interval)
-      showResult.value = true
-      return
-    }
-    const randomName = mockNames[Math.floor(Math.random() * mockNames.length)]
-    spinningItems.value.push(randomName)
-    if (spinningItems.value.length > 5) {
-      spinningItems.value.shift()
-    }
-    count++
-  }, 100)
-}
+const isSpinning = computed(() => lotteryStore.isSpinning)
+const hasResult = computed(() => lotteryStore.currentPoi !== null)
 
 async function handleRedraw() {
   showResult.value = false
   showEmpty.value = false
-  startSpinningAnimation()
   
   try {
     await lotteryStore.redraw()
+    
     if (!lotteryStore.currentPoi || lotteryStore.remainingCount === 0) {
       showResult.value = false
       showEmpty.value = true
+    } else {
+      showResult.value = true
     }
-  } catch (error) {
-    console.error('Redraw failed:', error)
+  } catch (err: unknown) {
+    console.error('Redraw failed:', err)
+    const message = err instanceof Error ? err.message : '换一家失败'
+    toast?.showToast(message, 'error')
     showEmpty.value = true
   }
 }
@@ -62,9 +51,12 @@ function handleBack() {
 async function handleFinish() {
   try {
     await lotteryStore.finish()
+    toast?.showToast('决策完成！', 'success')
     handleBack()
-  } catch (error) {
-    console.error('Finish failed:', error)
+  } catch (err: unknown) {
+    console.error('Finish failed:', err)
+    const message = err instanceof Error ? err.message : '完成失败'
+    toast?.showToast(message, 'error')
     handleBack()
   }
 }
@@ -78,8 +70,6 @@ onMounted(() => {
   
   if (lotteryStore.currentPoi && !lotteryStore.isSpinning) {
     showResult.value = true
-  } else {
-    startSpinningAnimation()
   }
 })
 </script>
@@ -107,19 +97,11 @@ onMounted(() => {
       </div>
 
       <div v-else-if="!showResult" class="spinning-area">
-        <div class="spinning-container">
-          <div class="spinning-label">正在为您挑选美味...</div>
-          <div class="spinning-names">
-            <div
-              v-for="(name, index) in spinningItems"
-              :key="index"
-              class="spinning-name"
-              :style="{ opacity: (index + 1) / spinningItems.length }"
-            >
-              {{ name }}
-            </div>
-          </div>
-        </div>
+        <LotteryWheel
+          :is-spinning="isSpinning"
+          :has-result="hasResult"
+          :remaining-count="lotteryStore.remainingCount"
+        />
       </div>
 
       <div v-else-if="lotteryStore.currentPoi" class="result-area">
@@ -185,37 +167,9 @@ onMounted(() => {
 }
 
 .spinning-area {
-  text-align: center;
-  padding: var(--spacing-xxl);
-}
-
-.spinning-container {
-  background: var(--surface);
-  border-radius: var(--radius-xl);
-  padding: var(--spacing-xl);
-  box-shadow: var(--shadow-l);
-}
-
-.spinning-label {
-  color: var(--text-secondary);
-  margin-bottom: var(--spacing-xl);
-  font-size: 16px;
-}
-
-.spinning-names {
-  min-height: 120px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  gap: var(--spacing-s);
-}
-
-.spinning-name {
-  font-size: 28px;
-  font-weight: bold;
-  color: var(--primary);
-  transition: opacity 0.1s ease;
+  padding: var(--spacing-xl) 0;
 }
 
 .result-area {
@@ -235,8 +189,8 @@ onMounted(() => {
 }
 
 @media (max-width: 768px) {
-  .spinning-name {
-    font-size: 20px;
+  .spinning-area {
+    padding: var(--spacing-l) 0;
   }
 }
 </style>

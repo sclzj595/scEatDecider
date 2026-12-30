@@ -17,6 +17,7 @@ class PreferenceViewModel : public QObject {
     
 public:
     explicit PreferenceViewModel(QObject* parent = nullptr);
+    explicit PreferenceViewModel(PreferenceService* service, QObject* parent = nullptr);
     
     void setPreferenceService(PreferenceService* service);
     void loadPreference(const QString& userId);

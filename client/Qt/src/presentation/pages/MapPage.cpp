@@ -92,28 +92,28 @@ void MapPage::setPoi(const domain::Poi& poi) {
     m_poi = poi;
     
     QString info = QString("%1\n📍 %2\n📏 %3m").arg(
-        QString::fromStdString(poi.name()),
-        QString::fromStdString(poi.address()),
-        QString::number(static_cast<int>(poi.distance()))
+        poi.name(),
+        poi.location().address(),
+        QString::number(poi.distance())
     );
     m_poiInfoLabel->setText(info);
     
     m_mapPlaceholder->setText(QString("📍 %1\n\n纬度: %2\n经度: %3").arg(
-        QString::fromStdString(poi.name()),
-        QString::number(poi.lat()),
-        QString::number(poi.lng())
+        poi.name(),
+        QString::number(poi.location().lat()),
+        QString::number(poi.location().lng())
     ));
 }
 
 void MapPage::onNavigate() {
-    QMessageBox::information(this, "导航", QString("正在为您导航到：\n%1").arg(QString::fromStdString(m_poi.name())));
+    QMessageBox::information(this, "导航", QString("正在为您导航到：\n%1").arg(m_poi.name()));
 }
 
 void MapPage::onShare() {
     QString shareText = QString("%1 - %2\n📍 %3").arg(
-        QString::fromStdString(m_poi.name()),
-        QString::fromStdString(m_poi.category()),
-        QString::fromStdString(m_poi.address())
+        m_poi.name(),
+        m_poi.category(),
+        m_poi.location().address()
     );
     QMessageBox::information(this, "分享", QString("已复制到剪贴板：\n%1").arg(shareText));
 }

@@ -1,38 +1,46 @@
 #include "PreferenceViewModel.h"
 #include <QVariantMap>
-#include <QVariantList>
 
 namespace eatdecider {
 namespace application {
 
 PreferenceViewModel::PreferenceViewModel(QObject* parent) : QObject(parent) {}
 
+PreferenceViewModel::PreferenceViewModel(PreferenceService* service, QObject* parent) 
+    : QObject(parent), m_preferenceService(service) {}
+
 void PreferenceViewModel::setPreferenceService(PreferenceService* service) {
     m_preferenceService = service;
 }
 
 void PreferenceViewModel::loadPreference(const QString& userId) {
+    Q_UNUSED(userId);
+    
     if (!m_preferenceService) {
         emit errorOccurred("Service not initialized");
         return;
     }
     
-    m_preference = m_preferenceService->getPreference(userId.toStdString());
-    m_isDirty = false;
-    emit preferenceChanged();
-    emit isDirtyChanged();
+    m_preferenceService->getPreference([this](bool success, const domain::Preference& pref) {
+        if (success) {
+            m_preference = pref;
+            m_isDirty = false;
+            emit preferenceChanged();
+            emit isDirtyChanged();
+        } else {
+            emit errorOccurred("Failed to load preference");
+        }
+    });
 }
 
 QVariant PreferenceViewModel::preference() const {
     QVariantMap map;
-    map["id"] = QString::fromStdString(m_preference.id());
     map["userId"] = QString::fromStdString(m_preference.userId());
-    map["favoriteCategory"] = QString::fromStdString(m_preference.favoriteCategory());
-    map["preferredBudget"] = QString::fromStdString(m_preference.preferredBudget());
-    map["maxDistance"] = m_preference.maxDistance();
+    map["defaultDistance"] = static_cast<int>(m_preference.maxDistance());
+    map["defaultBudget"] = QString::fromStdString(m_preference.preferredBudget());
+    map["defaultCategory"] = QString::fromStdString(m_preference.favoriteCategory());
+    map["theme"] = "dark";
     map["enableNotification"] = m_preference.enableNotification();
-    map["notificationTime"] = QString::fromStdString(m_preference.notificationTime());
-    
     return map;
 }
 
@@ -81,17 +89,18 @@ bool PreferenceViewModel::save() {
         return false;
     }
     
-    bool success = m_preferenceService->savePreference(m_preference);
+    bool result = false;
+    m_preferenceService->updatePreference(m_preference, [&result](bool success) {
+        result = success;
+    });
     
-    if (success) {
+    if (result) {
         m_isDirty = false;
         emit isDirtyChanged();
         emit savedSuccessfully();
-    } else {
-        emit errorOccurred("Failed to save preference");
     }
     
-    return success;
+    return result;
 }
 
 }

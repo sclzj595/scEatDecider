@@ -1,29 +1,29 @@
-#ifndef IDecisionService_H
-#define IDecisionService_H
+#ifndef IDECISIONSERVICE_H
+#define IDECISIONSERVICE_H
 
-#include <QVariantMap>
-#include <string>
-#include "../../domain/models/Location.h"
-#include "../../domain/models/Filter.h"
-#include "../../domain/models/Poi.h"
+#include <QString>
+#include <functional>
+#include "Location.h"
+#include "Filter.h"
+#include "Poi.h"
+#include "DecisionPool.h"
 
-namespace eatdecider {
-namespace application {
-
-class IDecisionService {
+class IDecisionService
+{
 public:
     virtual ~IDecisionService() = default;
-    
-    virtual QVariantMap createSession(const domain::Location& location, const domain::Filter& filter) = 0;
-    virtual QVariantMap draw(const std::string& sessionId) = 0;
-    virtual QVariantMap redraw(const std::string& sessionId) = 0;
-    virtual QVariantMap finishSession(const std::string& sessionId) = 0;
-    virtual QVariantMap cancelSession(const std::string& sessionId) = 0;
-    virtual QVariantMap getPoolStatus(const std::string& sessionId) = 0;
-    virtual bool saveHistoryRecord(const domain::Poi& poi) = 0;
+
+    virtual void createSession(const Location& location, const Filter& filter,
+                               std::function<void(bool, const QString&, const DecisionPool&)> callback) = 0;
+    virtual void draw(const QString& sessionId,
+                      std::function<void(bool, const Poi&, const DecisionPool&)> callback) = 0;
+    virtual void redraw(const QString& sessionId,
+                        std::function<void(bool, const Poi&, const DecisionPool&)> callback) = 0;
+    virtual void finishSession(const QString& sessionId, const QString& poiId,
+                               std::function<void(bool)> callback) = 0;
+    virtual void cancelSession(const QString& sessionId,
+                               std::function<void(bool)> callback) = 0;
+    virtual DecisionPool getPool(const QString& sessionId) = 0;
 };
 
-}
-}
-
-#endif
+#endif // IDECISIONSERVICE_H

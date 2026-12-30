@@ -3,22 +3,10 @@
 #include <QLabel>
 #include <QListWidgetItem>
 #include <QMessageBox>
-#include <chrono>
-#include <ctime>
-#include <sstream>
-#include <iomanip>
 #include "../../domain/models/HistoryRecord.h"
 
 namespace eatdecider {
 namespace presentation {
-
-std::string formatTimePoint(const std::chrono::system_clock::time_point& tp) {
-    auto timeT = std::chrono::system_clock::to_time_t(tp);
-    std::tm tm = *std::localtime(&timeT);
-    std::ostringstream oss;
-    oss << std::put_time(&tm, "%Y-%m-%d %H:%M:%S");
-    return oss.str();
-}
 
 HistoryPage::HistoryPage(QWidget* parent) : QWidget(parent) {
     QVBoxLayout* mainLayout = new QVBoxLayout(this);
@@ -75,17 +63,16 @@ void HistoryPage::onHistoryListChanged() {
     
     auto historyRecords = m_viewModel->getHistoryRecords();
     for (const auto& record : historyRecords) {
-        QString text = QString("%1 - %2\n🍽️ %3  📏 %4m  ⭐ %5  💰 ¥%6/人\n%7")
-            .arg(QString::fromStdString(record.poiName()))
-            .arg(QString::fromStdString(record.poiCategory()))
-            .arg(QString::fromStdString(record.poiCategory()))
-            .arg(static_cast<int>(record.poiDistance()))
-            .arg(record.poiRating())
-            .arg(static_cast<int>(record.poiAvgPrice()))
-            .arg(QString::fromStdString(formatTimePoint(record.decisionTime())));
+        QString text = QString("%1\n🍽️ %2  📏 %3m  ⭐ %4  💰 ¥%5/人\n%6")
+            .arg(record.poiName())
+            .arg(record.category())
+            .arg(record.distance())
+            .arg(record.rating())
+            .arg(static_cast<int>(record.pricePerPerson()))
+            .arg(record.chooseTime().toString("yyyy-MM-dd HH:mm:ss"));
         
         QListWidgetItem* listItem = new QListWidgetItem(text);
-        listItem->setData(Qt::UserRole, QString::fromStdString(record.id()));
+        listItem->setData(Qt::UserRole, record.id());
         m_historyList->addItem(listItem);
     }
 }

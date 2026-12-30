@@ -1,69 +1,46 @@
 package com.eatdecider.interfaces.dto.request;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.util.Map;
 
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class UpdatePreferenceRequest {
-    private String userId;
-    private Integer defaultDistance;
-    private Integer defaultBudget;
+    private Double defaultDistance;
+    private Double maxDistance;
+    private Double defaultBudget;
+    private String preferredBudget;
     private String defaultCategory;
-    private Map<String, Double> weightMap;
+    private String favoriteCategory;
+    private Map<String, Integer> weightMap;
     private String theme;
     private Boolean enableNotification;
-
-    public String getUserId() {
-        return userId;
+    private Boolean enableLunchReminder;
+    private Boolean enableDinnerReminder;
+    
+    public Double getDefaultDistance() {
+        return defaultDistance != null ? defaultDistance : maxDistance;
     }
-
-    public void setUserId(String userId) {
-        this.userId = userId;
+    
+    public Double getDefaultBudget() {
+        if (defaultBudget != null) {
+            return defaultBudget;
+        }
+        if (preferredBudget != null) {
+            try {
+                return Double.parseDouble(preferredBudget);
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+        return null;
     }
-
-    public Integer getDefaultDistance() {
-        return defaultDistance;
-    }
-
-    public void setDefaultDistance(Integer defaultDistance) {
-        this.defaultDistance = defaultDistance;
-    }
-
-    public Integer getDefaultBudget() {
-        return defaultBudget;
-    }
-
-    public void setDefaultBudget(Integer defaultBudget) {
-        this.defaultBudget = defaultBudget;
-    }
-
+    
     public String getDefaultCategory() {
-        return defaultCategory;
-    }
-
-    public void setDefaultCategory(String defaultCategory) {
-        this.defaultCategory = defaultCategory;
-    }
-
-    public Map<String, Double> getWeightMap() {
-        return weightMap;
-    }
-
-    public void setWeightMap(Map<String, Double> weightMap) {
-        this.weightMap = weightMap;
-    }
-
-    public String getTheme() {
-        return theme;
-    }
-
-    public void setTheme(String theme) {
-        this.theme = theme;
-    }
-
-    public Boolean getEnableNotification() {
-        return enableNotification;
-    }
-
-    public void setEnableNotification(Boolean enableNotification) {
-        this.enableNotification = enableNotification;
+        return defaultCategory != null ? defaultCategory : favoriteCategory;
     }
 }

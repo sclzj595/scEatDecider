@@ -70,10 +70,30 @@ void FilterPanel::setFilterViewModel(application::FilterViewModel* viewModel) {
 
 QVariantMap FilterPanel::getFilterData() const {
     QVariantMap data;
-    data["distance"] = m_distanceCombo->currentIndex();
-    data["budget"] = m_budgetCombo->currentIndex();
+    
+    int distanceIndex = m_distanceCombo->currentIndex();
+    double maxDistance = 0;
+    switch (distanceIndex) {
+        case 0: maxDistance = 500; break;
+        case 1: maxDistance = 1000; break;
+        case 2: maxDistance = 2000; break;
+        case 3: maxDistance = 5000; break;
+        case 4: maxDistance = 0; break;
+    }
+    data["maxDistance"] = maxDistance;
+    
+    int budgetIndex = m_budgetCombo->currentIndex();
+    double maxBudget = 0;
+    switch (budgetIndex) {
+        case 0: maxBudget = 50; break;
+        case 1: maxBudget = 100; break;
+        case 2: maxBudget = 200; break;
+        case 3: maxBudget = 0; break;
+    }
+    data["maxBudget"] = maxBudget;
+    
     QString category = m_categoryCombo->currentText();
-    data["category"] = (category == "全部") ? "" : category;
+    data["category"] = category;
     return data;
 }
 

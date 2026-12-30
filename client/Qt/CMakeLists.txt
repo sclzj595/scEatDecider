@@ -15,6 +15,8 @@ find_package(Qt6 REQUIRED COMPONENTS Core Network Widgets Sql WebSockets Xml Gui
 if(WIN32)
     get_target_property(QT6_CORE_LOCATION Qt6::Core IMPORTED_LOCATION)
     get_filename_component(QT6_BIN_DIR ${QT6_CORE_LOCATION} DIRECTORY)
+    get_filename_component(QT6_PREFIX_DIR ${QT6_BIN_DIR} DIRECTORY)
+    set(QT6_PLUGINS_DIR "${QT6_PREFIX_DIR}/plugins")
     
     function(copy_qt_dll TARGET_NAME)
         add_custom_command(TARGET ${TARGET_NAME} POST_BUILD
@@ -51,7 +53,22 @@ if(WIN32)
             COMMAND ${CMAKE_COMMAND} -E copy_if_different
                 "${QT6_BIN_DIR}/libwinpthread-1.dll"
                 "$<TARGET_FILE_DIR:${TARGET_NAME}>/libwinpthread-1.dll"
-            COMMENT "Copying Qt6 DLLs to ${TARGET_NAME} output directory"
+            COMMAND ${CMAKE_COMMAND} -E make_directory
+                "$<TARGET_FILE_DIR:${TARGET_NAME}>/platforms"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${QT6_PLUGINS_DIR}/platforms/qwindows.dll"
+                "$<TARGET_FILE_DIR:${TARGET_NAME}>/platforms/qwindows.dll"
+            COMMAND ${CMAKE_COMMAND} -E make_directory
+                "$<TARGET_FILE_DIR:${TARGET_NAME}>/imageformats"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${QT6_PLUGINS_DIR}/imageformats/qjpeg.dll"
+                "$<TARGET_FILE_DIR:${TARGET_NAME}>/imageformats/qjpeg.dll"
+            COMMAND ${CMAKE_COMMAND} -E make_directory
+                "$<TARGET_FILE_DIR:${TARGET_NAME}>/sqldrivers"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${QT6_PLUGINS_DIR}/sqldrivers/qsqlite.dll"
+                "$<TARGET_FILE_DIR:${TARGET_NAME}>/sqldrivers/qsqlite.dll"
+            COMMENT "Copying Qt6 DLLs and plugins to ${TARGET_NAME} output directory"
         )
     endfunction()
 endif()
@@ -86,10 +103,15 @@ set(CLIENT_HEADERS
     src/domain/models/HistoryRecord.h
     src/domain/models/Preference.h
     src/domain/models/DecisionSession.h
+    src/domain/engine/LotteryEngine.h
+    src/infrastructure/http/ApiClient.h
+    src/infrastructure/http/HttpClient.h
     src/infrastructure/repository/HistoryRepository.h
     src/infrastructure/repository/PreferenceRepository.h
+    src/infrastructure/repository/SqliteManager.h
     src/infrastructure/providers/IPoiProvider.h
     src/common/utils/AppSettings.h
+    src/common/utils/Logger.h
     src/common/constants/AppConstants.h
     src/MainWindow.h
 )
@@ -118,8 +140,12 @@ set(CLIENT_SOURCES
     src/domain/models/HistoryRecord.cpp
     src/domain/models/Preference.cpp
     src/domain/models/DecisionSession.cpp
+    src/domain/engine/LotteryEngine.cpp
+    src/infrastructure/http/ApiClient.cpp
+    src/infrastructure/http/HttpClient.cpp
     src/infrastructure/repository/HistoryRepository.cpp
     src/infrastructure/repository/PreferenceRepository.cpp
+    src/infrastructure/repository/SqliteManager.cpp
     src/common/utils/AppSettings.cpp
     src/common/constants/AppConstants.cpp
     src/MainWindow.cpp

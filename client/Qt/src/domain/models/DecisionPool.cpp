@@ -1,57 +1,34 @@
 #include "DecisionPool.h"
-#include <random>
-#include <stdexcept>
+#include "../engine/LotteryEngine.h"
 
 namespace eatdecider {
 namespace domain {
 
-void DecisionPool::addCandidate(const Poi& poi) {
-    if (m_removedIds.find(poi.id()) == m_removedIds.end()) {
-        m_candidates.push_back(poi);
-    }
+DecisionPool::DecisionPool(const QString& sessionId, const QList<Poi>& pois)
+    : m_sessionId(sessionId), m_remainingPois(pois), m_totalCount(pois.size())
+{
 }
 
-void DecisionPool::addCandidates(const std::vector<Poi>& pois) {
-    for (const auto& poi : pois) {
-        addCandidate(poi);
-    }
+void DecisionPool::setPois(const QList<Poi>& pois) {
+    m_remainingPois = pois;
+    m_drawnPois.clear();
+    m_totalCount = pois.size();
 }
 
 Poi DecisionPool::draw() {
-    if (isEmpty()) {
-        throw std::runtime_error("Decision pool is empty");
+    if (m_remainingPois.isEmpty()) {
+        return Poi();
     }
 
-    std::random_device rd;
-    std::mt19937 gen(rd());
-    std::uniform_int_distribution<> dist(0, static_cast<int>(m_candidates.size()) - 1);
-
-    int index = dist(gen);
-    Poi result = m_candidates[index];
-    m_candidates.erase(m_candidates.begin() + index);
-    m_removedIds.insert(result.id());
-    return result;
+    LotteryEngine engine;
+    Poi selected = engine.draw(m_remainingPois);
+    m_remainingPois.removeOne(selected);
+    m_drawnPois.append(selected);
+    return selected;
 }
 
-bool DecisionPool::isEmpty() const {
-    return m_candidates.empty();
-}
-
-int DecisionPool::remainingCount() const {
-    return static_cast<int>(m_candidates.size());
-}
-
-int DecisionPool::totalCount() const {
-    return static_cast<int>(m_candidates.size()) + static_cast<int>(m_removedIds.size());
-}
-
-void DecisionPool::reset() {
-    m_candidates.clear();
-    m_removedIds.clear();
-}
-
-bool DecisionPool::contains(const std::string& poiId) const {
-    return m_removedIds.find(poiId) == m_removedIds.end();
+Poi DecisionPool::redraw() {
+    return draw();
 }
 
 }

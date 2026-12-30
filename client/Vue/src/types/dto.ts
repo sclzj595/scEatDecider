@@ -44,6 +44,8 @@ export interface UpdatePreferenceRequest {
   weightMap?: Record<string, number>
   theme?: 'dark' | 'light'
   enableNotification?: boolean
+  enableLunchReminder?: boolean
+  enableDinnerReminder?: boolean
 }
 
 import type { Poi, Location, Filter, SessionStatus, Feedback } from './domain'

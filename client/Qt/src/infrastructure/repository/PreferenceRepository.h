@@ -1,34 +1,39 @@
-#ifndef PREFERENCE_REPOSITORY_H
-#define PREFERENCE_REPOSITORY_H
+#ifndef PREFERENCEREPOSITORY_H
+#define PREFERENCEREPOSITORY_H
 
 #include <QString>
-#include <string>
-#include "soul/base/base_repository.h"
-#include "../../domain/models/Preference.h"
+
+class SqliteManager;
 
 namespace eatdecider {
 namespace infrastructure {
 
-class PreferenceRepository : public sc::IRepository<domain::Preference> {
+struct PreferenceData
+{
+    QString userId;
+    int defaultDistance = -1;
+    int defaultBudget = -1;
+    QString defaultCategory = "全部";
+    QString theme = "dark";
+    bool enableNotification = true;
+    QString weightMapJson;
+};
+
+class PreferenceRepository
+{
 public:
-    PreferenceRepository(const QString& dbPath);
-    
-    bool init();
-    sc::Result<domain::Preference> findById(const std::string& id) override;
-    sc::Result<std::vector<domain::Preference>> findAll() override;
-    bool save(const domain::Preference& preference) override;
-    bool remove(const std::string& id) override;
-    
-    domain::Preference findByUserId(const std::string& userId);
+    PreferenceRepository(SqliteManager* sqlite);
+    ~PreferenceRepository() = default;
+
+    bool save(const PreferenceData& data);
+    PreferenceData findById(const QString& userId);
+    bool exists(const QString& userId);
 
 private:
-    QString m_dbPath;
-    
-    domain::Preference mapToPreference(const QVariantMap& map);
-    QVariantMap preferenceToMap(const domain::Preference& preference);
+    SqliteManager* m_sqlite;
 };
 
 }
 }
 
-#endif
+#endif // PREFERENCEREPOSITORY_H

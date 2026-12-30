@@ -1,7 +1,7 @@
-#ifndef DOMAIN_LOCATION_H
-#define DOMAIN_LOCATION_H
+#ifndef LOCATION_H
+#define LOCATION_H
 
-#include <string>
+#include <QString>
 
 namespace eatdecider {
 namespace domain {
@@ -9,23 +9,22 @@ namespace domain {
 class Location {
 public:
     Location() = default;
-    Location(double lat, double lng, const std::string& name = "");
+    Location(double lat, double lng, const QString& address = QString());
 
-    double lat() const;
-    double lng() const;
-    const std::string& name() const;
+    double lat() const { return m_lat; }
+    double lng() const { return m_lng; }
+    QString address() const { return m_address; }
 
-    void setLat(double lat);
-    void setLng(double lng);
-    void setName(const std::string& name);
+    void setLat(double lat) { m_lat = lat; }
+    void setLng(double lng) { m_lng = lng; }
+    void setAddress(const QString& address) { m_address = address; }
 
-    bool isValid() const;
-    std::string toString() const;
+    bool isValid() const { return m_lat != 0 && m_lng != 0; }
 
 private:
-    double m_lat = 0.0;
-    double m_lng = 0.0;
-    std::string m_name;
+    double m_lat = 0;
+    double m_lng = 0;
+    QString m_address;
 };
 
 }

@@ -1,32 +1,33 @@
-#ifndef HISTORY_SERVICE_H
-#define HISTORY_SERVICE_H
+#ifndef HISTORYSERVICE_H
+#define HISTORYSERVICE_H
 
-#include <QObject>
-#include <vector>
-#include <string>
-#include "../../domain/models/HistoryRecord.h"
+#include "IHistoryService.h"
+#include "../../infrastructure/http/ApiClient.h"
 #include "../../infrastructure/repository/HistoryRepository.h"
-#include "../ports/IHistoryService.h"
 
 namespace eatdecider {
 namespace application {
 
-class HistoryService : public QObject, public IHistoryService {
-    Q_OBJECT
+class HistoryService : public IHistoryService {
 public:
-    explicit HistoryService(QObject* parent = nullptr);
+    HistoryService();
+    ~HistoryService() override = default;
     
     void init(const QString& dbPath);
-    
-    std::vector<domain::HistoryRecord> getAllHistory() override;
-    std::vector<domain::HistoryRecord> getHistoryByDate(const std::string& date) override;
-    bool saveHistoryRecord(const domain::HistoryRecord& record) override;
-    bool submitFeedback(const std::string& recordId, domain::HistoryRecord::FeedbackType feedback) override;
-    bool deleteRecord(const std::string& recordId) override;
-    int count() override;
+
+    void getHistory(int page, int limit,
+                    std::function<void(bool, const QList<domain::HistoryRecord>&)> callback) override;
+    void getHistoryById(const QString& id,
+                        std::function<void(bool, const domain::HistoryRecord&)> callback) override;
+    void submitFeedback(const QString& historyId, int feedback,
+                        std::function<void(bool)> callback) override;
+    void addRecord(const domain::HistoryRecord& record,
+                   std::function<void(bool)> callback) override;
+    void clearHistory(std::function<void(bool)> callback) override;
 
 private:
-    infrastructure::HistoryRepository* m_historyRepository = nullptr;
+    infrastructure::ApiClient* m_apiClient = nullptr;
+    infrastructure::HistoryRepository* m_repository = nullptr;
 };
 
 }

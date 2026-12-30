@@ -1,12 +1,12 @@
 #include "LotteryViewModel.h"
-#include <chrono>
-#include <ctime>
-#include <sstream>
 
 namespace eatdecider {
 namespace application {
 
 LotteryViewModel::LotteryViewModel(QObject* parent) : sc::BaseViewModel(parent) {}
+
+LotteryViewModel::LotteryViewModel(DecisionService* service, QObject* parent) 
+    : sc::BaseViewModel(parent), m_decisionService(service) {}
 
 void LotteryViewModel::setDecisionService(DecisionService* service) {
     m_decisionService = service;
@@ -14,15 +14,15 @@ void LotteryViewModel::setDecisionService(DecisionService* service) {
 
 QVariant LotteryViewModel::currentPoi() const {
     QVariantMap map;
-    map["id"] = QString::fromStdString(m_currentPoi.id());
-    map["name"] = QString::fromStdString(m_currentPoi.name());
-    map["category"] = QString::fromStdString(m_currentPoi.category());
-    map["address"] = QString::fromStdString(m_currentPoi.address());
+    map["id"] = m_currentPoi.id();
+    map["name"] = m_currentPoi.name();
+    map["category"] = m_currentPoi.category();
     map["distance"] = m_currentPoi.distance();
     map["rating"] = m_currentPoi.rating();
-    map["avgPrice"] = m_currentPoi.avgPrice();
-    map["lat"] = m_currentPoi.lat();
-    map["lng"] = m_currentPoi.lng();
+    map["pricePerPerson"] = m_currentPoi.pricePerPerson();
+    map["lat"] = m_currentPoi.location().lat();
+    map["lng"] = m_currentPoi.location().lng();
+    map["address"] = m_currentPoi.location().address();
     return map;
 }
 
@@ -53,33 +53,33 @@ void LotteryViewModel::startLottery(const QVariant& location, const QVariant& fi
     }
     
     QVariantMap locMap = location.toMap();
-    domain::Location loc(locMap["lat"].toDouble(), locMap["lng"].toDouble());
+    domain::Location loc(locMap["lat"].toDouble(), locMap["lng"].toDouble(), locMap["address"].toString());
     
     QVariantMap filterMap = filter.toMap();
     domain::Filter f;
-    f.setDistance(static_cast<domain::Filter::DistanceRange>(filterMap["distance"].toInt()));
-    f.setBudget(static_cast<domain::Filter::BudgetRange>(filterMap["budget"].toInt()));
-    f.setCategory(filterMap["category"].toString().toStdString());
+    f.setMaxDistance(filterMap["maxDistance"].toInt());
+    f.setMaxBudget(filterMap["maxBudget"].toInt());
+    f.setCategory(filterMap["category"].toString());
     
     m_isSpinning = true;
     emit isSpinningChanged();
     
-    QVariantMap result = m_decisionService->createSession(loc, f);
-    
-    if (result.value("success").toBool()) {
-        m_sessionId = result["data"].toMap()["sessionId"].toString().toStdString();
-        m_poolTotal = result["data"].toMap()["total"].toInt();
-        m_remainingCount = m_poolTotal;
-        emit sessionIdChanged();
-        emit poolTotalChanged();
-        emit remainingCountChanged();
-        
-        draw();
-    } else {
-        m_isSpinning = false;
-        emit isSpinningChanged();
-        emitError(result.value("message", "Failed to create session").toString());
-    }
+    m_decisionService->createSession(loc, f, [this](bool success, const QString& sessionId, const domain::DecisionPool& pool) {
+        if (success) {
+            m_sessionId = sessionId.toStdString();
+            m_poolTotal = pool.totalCount();
+            m_remainingCount = pool.remainingCount();
+            emit sessionIdChanged();
+            emit poolTotalChanged();
+            emit remainingCountChanged();
+            
+            draw();
+        } else {
+            m_isSpinning = false;
+            emit isSpinningChanged();
+            emitError("Failed to create session");
+        }
+    });
 }
 
 void LotteryViewModel::draw() {
@@ -91,28 +91,17 @@ void LotteryViewModel::draw() {
     m_isSpinning = true;
     emit isSpinningChanged();
     
-    QVariantMap result = m_decisionService->draw(m_sessionId);
-    
-    if (result.value("success").toBool()) {
-        QVariantMap poiMap = result["data"].toMap()["poi"].toMap();
-        m_currentPoi.setId(poiMap["id"].toString().toStdString());
-        m_currentPoi.setName(poiMap["name"].toString().toStdString());
-        m_currentPoi.setCategory(poiMap["category"].toString().toStdString());
-        m_currentPoi.setAddress(poiMap["address"].toString().toStdString());
-        m_currentPoi.setDistance(poiMap["distance"].toDouble());
-        m_currentPoi.setRating(poiMap["rating"].toDouble());
-        m_currentPoi.setAvgPrice(poiMap["avgPrice"].toDouble());
-        m_currentPoi.setLat(poiMap["lat"].toDouble());
-        m_currentPoi.setLng(poiMap["lng"].toDouble());
+    m_decisionService->draw(QString::fromStdString(m_sessionId), [this](bool success, const domain::Poi& poi, const domain::DecisionPool& pool) {
+        if (success) {
+            m_currentPoi = poi;
+            m_remainingCount = pool.remainingCount();
+            emit currentPoiChanged();
+            emit remainingCountChanged();
+        }
         
-        m_remainingCount = result["data"].toMap()["remaining"].toInt();
-        m_decisionService->saveHistoryRecord(m_currentPoi);
-        emit currentPoiChanged();
-        emit remainingCountChanged();
-    }
-    
-    m_isSpinning = false;
-    emit isSpinningChanged();
+        m_isSpinning = false;
+        emit isSpinningChanged();
+    });
 }
 
 void LotteryViewModel::redraw() {
@@ -124,27 +113,17 @@ void LotteryViewModel::redraw() {
     m_isSpinning = true;
     emit isSpinningChanged();
     
-    QVariantMap result = m_decisionService->redraw(m_sessionId);
-    
-    if (result.value("success").toBool()) {
-        QVariantMap poiMap = result["data"].toMap()["poi"].toMap();
-        m_currentPoi.setId(poiMap["id"].toString().toStdString());
-        m_currentPoi.setName(poiMap["name"].toString().toStdString());
-        m_currentPoi.setCategory(poiMap["category"].toString().toStdString());
-        m_currentPoi.setAddress(poiMap["address"].toString().toStdString());
-        m_currentPoi.setDistance(poiMap["distance"].toDouble());
-        m_currentPoi.setRating(poiMap["rating"].toDouble());
-        m_currentPoi.setAvgPrice(poiMap["avgPrice"].toDouble());
-        m_currentPoi.setLat(poiMap["lat"].toDouble());
-        m_currentPoi.setLng(poiMap["lng"].toDouble());
+    m_decisionService->redraw(QString::fromStdString(m_sessionId), [this](bool success, const domain::Poi& poi, const domain::DecisionPool& pool) {
+        if (success) {
+            m_currentPoi = poi;
+            m_remainingCount = pool.remainingCount();
+            emit currentPoiChanged();
+            emit remainingCountChanged();
+        }
         
-        m_remainingCount = result["data"].toMap()["remaining"].toInt();
-        emit currentPoiChanged();
-        emit remainingCountChanged();
-    }
-    
-    m_isSpinning = false;
-    emit isSpinningChanged();
+        m_isSpinning = false;
+        emit isSpinningChanged();
+    });
 }
 
 void LotteryViewModel::finish() {
@@ -153,8 +132,13 @@ void LotteryViewModel::finish() {
         return;
     }
     
-    m_decisionService->finishSession(m_sessionId);
-    emit lotteryFinished();
+    m_decisionService->finish(QString::fromStdString(m_sessionId), m_currentPoi.id(), [this](bool success) {
+        if (success) {
+            emit lotteryFinished();
+        } else {
+            emitError("Failed to finish session");
+        }
+    });
 }
 
 }

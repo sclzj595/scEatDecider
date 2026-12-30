@@ -4,7 +4,6 @@
 #include <QString>
 #include <QVariantList>
 #include <vector>
-#include <string>
 #include "../../domain/models/HistoryRecord.h"
 #include "../services/HistoryService.h"
 #include "soul/base/base_view_model.h"
@@ -18,6 +17,7 @@ class HistoryViewModel : public sc::BaseViewModel {
     
 public:
     explicit HistoryViewModel(QObject* parent = nullptr);
+    explicit HistoryViewModel(HistoryService* service, QObject* parent = nullptr);
     
     void setHistoryService(HistoryService* service);
     

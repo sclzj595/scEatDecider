@@ -1,21 +1,13 @@
 #include "HistoryViewModel.h"
-#include <chrono>
-#include <ctime>
-#include <iomanip>
-#include <sstream>
+#include <QDateTime>
 
 namespace eatdecider {
 namespace application {
 
-std::string timePointToString(const std::chrono::system_clock::time_point& tp) {
-    auto timeT = std::chrono::system_clock::to_time_t(tp);
-    std::tm tm = *std::localtime(&timeT);
-    std::ostringstream oss;
-    oss << std::put_time(&tm, "%Y-%m-%d %H:%M:%S");
-    return oss.str();
-}
-
 HistoryViewModel::HistoryViewModel(QObject* parent) : sc::BaseViewModel(parent) {}
+
+HistoryViewModel::HistoryViewModel(HistoryService* service, QObject* parent) 
+    : sc::BaseViewModel(parent), m_historyService(service) {}
 
 void HistoryViewModel::setHistoryService(HistoryService* service) {
     m_historyService = service;
@@ -44,9 +36,16 @@ void HistoryViewModel::loadHistory() {
     }
     
     setLoading(true);
-    m_historyRecords = m_historyService->getAllHistory();
-    setLoading(false);
-    emit historyListChanged();
+    m_historyService->getHistory(1, 20, [this](bool success, const QList<domain::HistoryRecord>& records) {
+        if (success) {
+            m_historyRecords.clear();
+            for (const auto& record : records) {
+                m_historyRecords.push_back(record);
+            }
+        }
+        setLoading(false);
+        emit historyListChanged();
+    });
 }
 
 void HistoryViewModel::submitFeedback(const QString& recordId, int feedbackType) {
@@ -55,42 +54,31 @@ void HistoryViewModel::submitFeedback(const QString& recordId, int feedbackType)
         return;
     }
     
-    bool success = m_historyService->submitFeedback(recordId.toStdString(), 
-        static_cast<domain::HistoryRecord::FeedbackType>(feedbackType));
-    
-    if (success) {
-        loadHistory();
-    } else {
-        emitError("Failed to submit feedback");
-    }
+    m_historyService->submitFeedback(recordId, feedbackType, [this](bool success) {
+        if (success) {
+            loadHistory();
+        } else {
+            emitError("Failed to submit feedback");
+        }
+    });
 }
 
 void HistoryViewModel::deleteRecord(const QString& recordId) {
-    if (!m_historyService) {
-        emitError("Service not initialized");
-        return;
-    }
-    
-    bool success = m_historyService->deleteRecord(recordId.toStdString());
-    
-    if (success) {
-        loadHistory();
-    } else {
-        emitError("Failed to delete record");
-    }
+    emitError("Delete not supported");
 }
 
 QVariant HistoryViewModel::recordToVariant(const domain::HistoryRecord& record) const {
     QVariantMap map;
-    map["id"] = QString::fromStdString(record.id());
-    map["poiId"] = QString::fromStdString(record.poiId());
-    map["poiName"] = QString::fromStdString(record.poiName());
-    map["poiCategory"] = QString::fromStdString(record.poiCategory());
-    map["poiDistance"] = record.poiDistance();
-    map["poiRating"] = record.poiRating();
-    map["poiAvgPrice"] = record.poiAvgPrice();
-    map["decisionTime"] = QString::fromStdString(timePointToString(record.decisionTime()));
+    map["id"] = record.id();
+    map["poiId"] = record.poiId();
+    map["poiName"] = record.poiName();
+    map["category"] = record.category();
+    map["distance"] = record.distance();
+    map["rating"] = record.rating();
+    map["pricePerPerson"] = record.pricePerPerson();
+    map["chooseTime"] = record.chooseTime().toString(Qt::ISODate);
     map["feedback"] = static_cast<int>(record.feedback());
+    map["address"] = record.location().address();
     return map;
 }
 

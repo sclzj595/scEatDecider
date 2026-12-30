@@ -3,31 +3,20 @@
 namespace eatdecider {
 namespace domain {
 
-Filter::DistanceRange Filter::distance() const { return m_distance; }
-Filter::BudgetRange Filter::budget() const { return m_budget; }
-const std::string& Filter::category() const { return m_category; }
-
-void Filter::setDistance(DistanceRange distance) { m_distance = distance; }
-void Filter::setBudget(BudgetRange budget) { m_budget = budget; }
-void Filter::setCategory(const std::string& category) { m_category = category; }
-
-double Filter::maxDistanceInMeters() const {
-    switch (m_distance) {
-    case DISTANCE_500M: return 500.0;
-    case DISTANCE_1KM: return 1000.0;
-    case DISTANCE_2KM: return 2000.0;
-    case DISTANCE_5KM: return 5000.0;
-    default: return 999999.0;
-    }
+QJsonObject Filter::toJson() const {
+    QJsonObject obj;
+    obj["maxDistance"] = m_maxDistance;
+    obj["maxBudget"] = m_maxBudget;
+    obj["category"] = m_category;
+    return obj;
 }
 
-std::string Filter::budgetLabel() const {
-    switch (m_budget) {
-    case BUDGET_LOW: return "低";
-    case BUDGET_MEDIUM: return "中";
-    case BUDGET_HIGH: return "高";
-    default: return "不限";
-    }
+Filter Filter::fromJson(const QJsonObject& obj) {
+    Filter filter;
+    filter.m_maxDistance = obj["maxDistance"].toInt();
+    filter.m_maxBudget = obj["maxBudget"].toInt();
+    filter.m_category = obj["category"].toString();
+    return filter;
 }
 
 }

@@ -1,5 +1,5 @@
-#ifndef HISTORY_PAGE_H
-#define HISTORY_PAGE_H
+#ifndef HISTORYPAGE_H
+#define HISTORYPAGE_H
 
 #include <QWidget>
 #include <QListWidget>
@@ -12,8 +12,14 @@ class HistoryPage : public QWidget {
     Q_OBJECT
 public:
     explicit HistoryPage(QWidget* parent = nullptr);
+    ~HistoryPage() override = default;
     
     void setHistoryViewModel(application::HistoryViewModel* viewModel);
+
+signals:
+    void goBack();
+    void submitFeedback(const QString& historyId, int feedbackType);
+    void navigate(const QString& address);
 
 private slots:
     void onLoadHistory();
@@ -21,8 +27,8 @@ private slots:
     void onItemDoubleClicked(QListWidgetItem* item);
 
 private:
-    application::HistoryViewModel* m_viewModel = nullptr;
     QListWidget* m_historyList = nullptr;
+    application::HistoryViewModel* m_viewModel = nullptr;
 };
 
 }

@@ -1,26 +1,19 @@
-#ifndef IHistoryService_H
-#define IHistoryService_H
+#ifndef IHISTORYSERVICE_H
+#define IHISTORYSERVICE_H
 
-#include <vector>
-#include <string>
-#include "../../domain/models/HistoryRecord.h"
+#include <QString>
+#include <functional>
+#include "HistoryRecord.h"
 
-namespace eatdecider {
-namespace application {
-
-class IHistoryService {
+class IHistoryService
+{
 public:
     virtual ~IHistoryService() = default;
-    
-    virtual std::vector<domain::HistoryRecord> getAllHistory() = 0;
-    virtual std::vector<domain::HistoryRecord> getHistoryByDate(const std::string& date) = 0;
-    virtual bool saveHistoryRecord(const domain::HistoryRecord& record) = 0;
-    virtual bool submitFeedback(const std::string& recordId, domain::HistoryRecord::FeedbackType feedback) = 0;
-    virtual bool deleteRecord(const std::string& recordId) = 0;
-    virtual int count() = 0;
+
+    virtual void getHistory(std::function<void(bool, const QList<HistoryRecord>&)> callback) = 0;
+    virtual void submitFeedback(const QString& historyId, HistoryRecord::FeedbackType feedback,
+                               std::function<void(bool)> callback) = 0;
+    virtual void saveRecord(const HistoryRecord& record) = 0;
 };
 
-}
-}
-
-#endif
+#endif // IHISTORYSERVICE_H

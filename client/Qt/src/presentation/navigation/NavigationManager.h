@@ -1,8 +1,7 @@
-#ifndef NAVIGATION_MANAGER_H
-#define NAVIGATION_MANAGER_H
+#ifndef NAVIGATIONMANAGER_H
+#define NAVIGATIONMANAGER_H
 
 #include <QObject>
-#include <QString>
 #include <QStackedWidget>
 
 namespace eatdecider {
@@ -13,15 +12,14 @@ class NavigationManager : public QObject {
 public:
     enum Page {
         PAGE_HOME,
-        PAGE_LOTTERY,
         PAGE_HISTORY,
         PAGE_SETTINGS
     };
     
     explicit NavigationManager(QStackedWidget* stackedWidget, QObject* parent = nullptr);
+    ~NavigationManager() override = default;
     
     Page currentPage() const;
-    
     void navigateTo(Page page);
     
     void navigateToHome();
@@ -32,8 +30,8 @@ signals:
     void pageChanged(Page page);
 
 private:
-    Page m_currentPage = PAGE_HOME;
     QStackedWidget* m_stackedWidget = nullptr;
+    Page m_currentPage = PAGE_HOME;
 };
 
 }

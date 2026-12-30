@@ -1,8 +1,9 @@
-#ifndef RESULT_CARD_H
-#define RESULT_CARD_H
+#ifndef RESULTCARD_H
+#define RESULTCARD_H
 
 #include <QWidget>
-#include <QString>
+#include <QLabel>
+#include <QPushButton>
 #include "../../domain/models/Poi.h"
 
 namespace eatdecider {
@@ -12,19 +13,23 @@ class ResultCard : public QWidget {
     Q_OBJECT
 public:
     explicit ResultCard(QWidget* parent = nullptr);
+    ~ResultCard() override = default;
     
     void setPoi(const domain::Poi& poi);
-    void showSpinning(bool show);
+    void showSpinning(bool spinning);
 
 signals:
-    void redrawClicked();
     void navigateClicked();
+    void redrawClicked();
+    void finishClicked();
 
 private:
-    void updateUI();
-    
-    domain::Poi m_poi;
-    bool m_isSpinning = false;
+    QLabel* m_nameLabel = nullptr;
+    QLabel* m_infoLabel = nullptr;
+    QLabel* m_spinningLabel = nullptr;
+    QPushButton* m_redrawButton = nullptr;
+    QPushButton* m_navigateButton = nullptr;
+    domain::Poi m_currentPoi;
 };
 
 }

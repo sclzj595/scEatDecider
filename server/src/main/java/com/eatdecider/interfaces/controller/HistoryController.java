@@ -1,10 +1,9 @@
 package com.eatdecider.interfaces.controller;
 
 import com.eatdecider.application.service.HistoryService;
-import com.eatdecider.domain.model.Feedback;
-import com.eatdecider.domain.model.HistoryRecord;
+import com.eatdecider.common.ApiResponse;
 import com.eatdecider.interfaces.dto.request.FeedbackRequest;
-import com.eatdecider.interfaces.dto.response.ApiResponse;
+import com.eatdecider.interfaces.dto.response.HistoryRecordDTO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.*;
@@ -24,25 +23,26 @@ public class HistoryController {
     }
 
     @GetMapping
-    public ApiResponse<List<HistoryRecord>> getHistory() {
-        List<HistoryRecord> history = historyService.getHistory();
-        return ApiResponse.success(history);
+    public ApiResponse<List<HistoryRecordDTO>> getHistory() {
+        logger.info("Get history request");
+
+        List<HistoryRecordDTO> records = historyService.getHistory("default");
+        return ApiResponse.success(records);
     }
 
     @PostMapping("/feedback")
     public ApiResponse<Void> submitFeedback(@RequestBody FeedbackRequest request) {
-        logger.info("Submit feedback for record {}: {}", request.getRecordId(), request.getFeedback());
-        
-        Feedback feedback = Feedback.valueOf(request.getFeedback().toUpperCase());
-        historyService.submitFeedback(request.getRecordId(), feedback);
-        
-        return ApiResponse.success();
+        logger.info("Submit feedback: recordId={}, feedback={}", request.getRecordId(), request.getFeedback());
+
+        historyService.submitFeedback(request.getRecordId(), request.getFeedback());
+        return ApiResponse.success(null);
     }
 
     @DeleteMapping
     public ApiResponse<Void> clearHistory() {
         logger.info("Clear history request");
-        historyService.clearHistory();
-        return ApiResponse.success();
+
+        historyService.clearHistory("default");
+        return ApiResponse.success(null);
     }
 }

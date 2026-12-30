@@ -1,42 +1,39 @@
-#ifndef DECISION_SERVICE_H
-#define DECISION_SERVICE_H
+#ifndef DECISIONSERVICE_H
+#define DECISIONSERVICE_H
 
-#include <QObject>
-#include <QString>
-#include <QVariantMap>
-#include <string>
-#include "../../domain/models/Location.h"
-#include "../../domain/models/Filter.h"
-#include "../../domain/models/Poi.h"
-#include "../../infrastructure/repository/HistoryRepository.h"
-#include "../ports/IDecisionService.h"
-#include "soul/network/http_client.h"
+#include "IDecisionService.h"
+#include "../../infrastructure/http/ApiClient.h"
+#include "../../domain/engine/LotteryEngine.h"
+#include <QMap>
 
 namespace eatdecider {
 namespace application {
 
-class DecisionService : public QObject, public IDecisionService {
-    Q_OBJECT
+class DecisionService : public IDecisionService {
 public:
-    explicit DecisionService(QObject* parent = nullptr);
+    DecisionService();
+    ~DecisionService() override = default;
     
-    void init(const QString& dbPath, const QString& serverUrl);
+    void init(const QString& dbPath, const QString& apiBaseUrl);
+
+    void createSession(const domain::Location& location, const domain::Filter& filter,
+                       std::function<void(bool, const QString&, const domain::DecisionPool&)> callback) override;
+    void draw(const QString& sessionId,
+              std::function<void(bool, const domain::Poi&, const domain::DecisionPool&)> callback) override;
+    void redraw(const QString& sessionId,
+                std::function<void(bool, const domain::Poi&, const domain::DecisionPool&)> callback) override;
+    void finish(const QString& sessionId, const QString& poiId,
+                std::function<void(bool)> callback) override;
+    void cancel(const QString& sessionId, std::function<void(bool)> callback) override;
     
-    QVariantMap createSession(const domain::Location& location, const domain::Filter& filter) override;
-    QVariantMap draw(const std::string& sessionId) override;
-    QVariantMap redraw(const std::string& sessionId) override;
-    QVariantMap finishSession(const std::string& sessionId) override;
-    QVariantMap cancelSession(const std::string& sessionId) override;
-    QVariantMap getPoolStatus(const std::string& sessionId) override;
-    bool saveHistoryRecord(const domain::Poi& poi) override;
+    const QString& getSessionId() const override;
+    void setSessionId(const QString& sessionId) override;
 
 private:
-    sc::HttpClient m_httpClient;
-    QString m_baseUrl;
-    infrastructure::HistoryRepository* m_historyRepository = nullptr;
-    
-    QVariantMap sendRequest(const QString& path, sc::HttpMethod method, 
-                           const QVariantMap& data = QVariantMap());
+    infrastructure::ApiClient* m_apiClient = nullptr;
+    domain::LotteryEngine* m_lotteryEngine = nullptr;
+    QMap<QString, domain::DecisionPool> m_pools;
+    QString m_sessionId;
 };
 
 }

@@ -1,7 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import type { Poi, Filter } from '@/types/domain'
-import type { SessionResponse, DrawResponse } from '@/types/dto'
 import { endpoints } from '@/api/endpoints'
 
 export const useLotteryStore = defineStore('lottery', () => {
@@ -78,9 +77,9 @@ export const useLotteryStore = defineStore('lottery', () => {
   }
 
   async function finish() {
-    if (!currentSessionId.value) return
+    if (!currentSessionId.value || !currentPoi.value) return
     try {
-      return await endpoints.session.finish(currentSessionId.value)
+      return await endpoints.session.finish(currentSessionId.value, { id: currentPoi.value.id })
     } catch (error) {
       console.error('Finish session failed:', error)
       throw error

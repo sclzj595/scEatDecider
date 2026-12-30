@@ -1,42 +1,32 @@
 package com.eatdecider.domain.model;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Random;
+import lombok.Builder;
+import lombok.Data;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@Data
+@Builder
 public class DecisionPool {
     private String id;
     private Location location;
     private Filter filter;
-    private List<Poi> candidates;
-    private List<String> removedIds;
-    private Random random;
-
-    public DecisionPool() {
-        this.candidates = new ArrayList<>();
-        this.removedIds = new ArrayList<>();
-        this.random = new Random();
-    }
-
-    public DecisionPool(String id, Location location, Filter filter, List<Poi> candidates) {
-        this.id = id;
-        this.location = location;
-        this.filter = filter;
-        this.candidates = candidates != null ? new ArrayList<>(candidates) : new ArrayList<>();
-        this.removedIds = new ArrayList<>();
-        this.random = new Random();
-    }
+    @Builder.Default
+    private List<Poi> candidates = new ArrayList<>();
+    @Builder.Default
+    private Map<String, Poi> drawnPois = new HashMap<>();
 
     public Poi draw() {
         if (isEmpty()) {
-            throw new IllegalStateException("Decision pool is empty");
+            return null;
         }
-        int index = random.nextInt(candidates.size());
-        Poi result = candidates.get(index);
-        candidates.remove(index);
-        removedIds.add(result.getId());
-        return result;
+        int randomIndex = (int) (Math.random() * candidates.size());
+        Poi selected = candidates.remove(randomIndex);
+        drawnPois.put(selected.getId(), selected);
+        return selected;
     }
 
     public boolean isEmpty() {
@@ -48,47 +38,26 @@ public class DecisionPool {
     }
 
     public int getTotalCount() {
-        return candidates.size() + removedIds.size();
+        return candidates.size() + drawnPois.size();
     }
 
-    public String getId() {
-        return id;
+    public Poi getDrawnPoi(String poiId) {
+        return drawnPois.get(poiId);
     }
 
-    public void setId(String id) {
-        this.id = id;
+    public void addCandidate(Poi poi) {
+        if (poi != null && !drawnPois.containsKey(poi.getId())) {
+            candidates.add(poi);
+        }
     }
 
-    public Location getLocation() {
-        return location;
+    public void addCandidates(List<Poi> pois) {
+        if (pois != null) {
+            pois.forEach(this::addCandidate);
+        }
     }
 
-    public void setLocation(Location location) {
-        this.location = location;
-    }
-
-    public Filter getFilter() {
-        return filter;
-    }
-
-    public void setFilter(Filter filter) {
-        this.filter = filter;
-    }
-
-    public List<Poi> getCandidates() {
-        return Collections.unmodifiableList(candidates);
-    }
-
-    public void setCandidates(List<Poi> candidates) {
-        this.candidates = candidates != null ? new ArrayList<>(candidates) : new ArrayList<>();
-    }
-
-    public List<String> getRemovedIds() {
-        return Collections.unmodifiableList(removedIds);
-    }
-
-    public void clear() {
-        candidates.clear();
-        removedIds.clear();
+    public List<Poi> getRemainingCandidates() {
+        return new ArrayList<>(candidates);
     }
 }

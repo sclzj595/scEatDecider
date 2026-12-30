@@ -2,12 +2,14 @@ package com.eatdecider.domain.engine;
 
 import com.eatdecider.domain.model.DecisionPool;
 import com.eatdecider.domain.model.Poi;
+import org.springframework.stereotype.Component;
 
+@Component
 public class LotteryEngine {
 
     public Poi draw(DecisionPool pool) {
-        if (pool == null) {
-            throw new IllegalArgumentException("DecisionPool cannot be null");
+        if (pool == null || pool.isEmpty()) {
+            return null;
         }
         return pool.draw();
     }

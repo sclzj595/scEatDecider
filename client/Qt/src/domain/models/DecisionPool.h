@@ -1,9 +1,8 @@
-#ifndef DOMAIN_DECISION_POOL_H
-#define DOMAIN_DECISION_POOL_H
+#ifndef DECISIONPOOL_H
+#define DECISIONPOOL_H
 
-#include <vector>
-#include <string>
-#include <unordered_set>
+#include <QString>
+#include <QList>
 #include "Poi.h"
 
 namespace eatdecider {
@@ -12,19 +11,26 @@ namespace domain {
 class DecisionPool {
 public:
     DecisionPool() = default;
+    DecisionPool(const QString& sessionId, const QList<Poi>& pois);
 
-    void addCandidate(const Poi& poi);
-    void addCandidates(const std::vector<Poi>& pois);
+    QString sessionId() const { return m_sessionId; }
+    QList<Poi> remainingPois() const { return m_remainingPois; }
+    QList<Poi> drawnPois() const { return m_drawnPois; }
+    int remainingCount() const { return m_remainingPois.size(); }
+    int totalCount() const { return m_totalCount; }
+
+    void setSessionId(const QString& sessionId) { m_sessionId = sessionId; }
+    void setPois(const QList<Poi>& pois);
+
     Poi draw();
-    bool isEmpty() const;
-    int remainingCount() const;
-    int totalCount() const;
-    void reset();
-    bool contains(const std::string& poiId) const;
+    Poi redraw();
+    bool isEmpty() const { return m_remainingPois.isEmpty(); }
 
 private:
-    std::vector<Poi> m_candidates;
-    std::unordered_set<std::string> m_removedIds;
+    QString m_sessionId;
+    QList<Poi> m_remainingPois;
+    QList<Poi> m_drawnPois;
+    int m_totalCount = 0;
 };
 
 }

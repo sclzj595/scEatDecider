@@ -1,4 +1,5 @@
 #include <QApplication>
+#include <QScreen>
 #include "MainWindow.h"
 #include "soul/logging/logger.h"
 #include "soul/ui/theme.h"
@@ -15,7 +16,18 @@ int main(int argc, char* argv[]) {
     sc::Theme::instance().applyToApp();
     
     eatdecider::MainWindow window;
+    
+    QRect screenRect = QGuiApplication::primaryScreen()->geometry();
+    int x = (screenRect.width() - window.width()) / 2;
+    int y = (screenRect.height() - window.height()) / 2;
+    window.move(x, y);
+    
+    window.setWindowState(Qt::WindowNoState);
     window.show();
+    window.raise();
+    window.activateWindow();
+    
+    sc::Logger::instance().info("MainWindow shown");
     
     return app.exec();
 }

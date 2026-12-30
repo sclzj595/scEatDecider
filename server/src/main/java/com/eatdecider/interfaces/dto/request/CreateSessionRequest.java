@@ -1,49 +1,42 @@
 package com.eatdecider.interfaces.dto.request;
 
+import javax.validation.Valid;
+import javax.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class CreateSessionRequest {
-    private double lat;
-    private double lng;
-    private int maxDistance;
-    private int maxPrice;
-    private String category;
+    @NotNull(message = "位置信息不能为空")
+    @Valid
+    private LocationDTO location;
+    private FilterDTO filter;
 
-    public double getLat() {
-        return lat;
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class LocationDTO {
+        @NotNull(message = "纬度不能为空")
+        private Double lat;
+        @NotNull(message = "经度不能为空")
+        private Double lng;
+        private String address;
     }
 
-    public void setLat(double lat) {
-        this.lat = lat;
-    }
-
-    public double getLng() {
-        return lng;
-    }
-
-    public void setLng(double lng) {
-        this.lng = lng;
-    }
-
-    public int getMaxDistance() {
-        return maxDistance;
-    }
-
-    public void setMaxDistance(int maxDistance) {
-        this.maxDistance = maxDistance;
-    }
-
-    public int getMaxPrice() {
-        return maxPrice;
-    }
-
-    public void setMaxPrice(int maxPrice) {
-        this.maxPrice = maxPrice;
-    }
-
-    public String getCategory() {
-        return category;
-    }
-
-    public void setCategory(String category) {
-        this.category = category;
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class FilterDTO {
+        private Double maxDistance;
+        private Double maxPrice;
+        private Double maxBudget;
+        private String category;
+        
+        public Double getMaxPrice() {
+            return maxPrice != null ? maxPrice : maxBudget;
+        }
     }
 }

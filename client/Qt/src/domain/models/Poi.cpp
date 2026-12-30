@@ -3,27 +3,47 @@
 namespace eatdecider {
 namespace domain {
 
-const std::string& Poi::id() const { return m_id; }
-const std::string& Poi::name() const { return m_name; }
-const std::string& Poi::address() const { return m_address; }
-const std::string& Poi::category() const { return m_category; }
-const std::string& Poi::imageUrl() const { return m_imageUrl; }
-double Poi::distance() const { return m_distance; }
-double Poi::rating() const { return m_rating; }
-double Poi::avgPrice() const { return m_avgPrice; }
-double Poi::lat() const { return m_lat; }
-double Poi::lng() const { return m_lng; }
+Poi::Poi(const QString& id, const QString& name, const QString& category,
+         double rating, int distance, double pricePerPerson,
+         const Location& location)
+    : m_id(id), m_name(name), m_category(category),
+      m_rating(rating), m_distance(distance),
+      m_pricePerPerson(pricePerPerson), m_location(location)
+{
+}
 
-void Poi::setId(const std::string& id) { m_id = id; }
-void Poi::setName(const std::string& name) { m_name = name; }
-void Poi::setAddress(const std::string& address) { m_address = address; }
-void Poi::setCategory(const std::string& category) { m_category = category; }
-void Poi::setImageUrl(const std::string& imageUrl) { m_imageUrl = imageUrl; }
-void Poi::setDistance(double distance) { m_distance = distance; }
-void Poi::setRating(double rating) { m_rating = rating; }
-void Poi::setAvgPrice(double avgPrice) { m_avgPrice = avgPrice; }
-void Poi::setLat(double lat) { m_lat = lat; }
-void Poi::setLng(double lng) { m_lng = lng; }
+QJsonObject Poi::toJson() const {
+    QJsonObject obj;
+    obj["id"] = m_id;
+    obj["name"] = m_name;
+    obj["category"] = m_category;
+    obj["rating"] = m_rating;
+    obj["distance"] = m_distance;
+    obj["pricePerPerson"] = m_pricePerPerson;
+    obj["location"] = QJsonObject({
+        {"lat", m_location.lat()},
+        {"lng", m_location.lng()},
+        {"address", m_location.address()}
+    });
+    return obj;
+}
+
+Poi Poi::fromJson(const QJsonObject& obj) {
+    Poi poi;
+    poi.m_id = obj["id"].toString();
+    poi.m_name = obj["name"].toString();
+    poi.m_category = obj["category"].toString();
+    poi.m_rating = obj["rating"].toDouble();
+    poi.m_distance = obj["distance"].toDouble();
+    poi.m_pricePerPerson = obj["price"].toDouble() > 0 ? obj["price"].toDouble() : obj["pricePerPerson"].toDouble();
+    
+    QJsonObject locObj = obj["location"].toObject();
+    poi.m_location.setLat(locObj["lat"].toDouble());
+    poi.m_location.setLng(locObj["lng"].toDouble());
+    poi.m_location.setAddress(locObj["address"].toString());
+    
+    return poi;
+}
 
 }
 }

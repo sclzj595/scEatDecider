@@ -1,41 +1,59 @@
 package com.eatdecider.interfaces.dto.response;
 
-import com.eatdecider.domain.model.DecisionSession;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
+import java.util.List;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class SessionResponse {
     private String sessionId;
-    private int totalCount;
+    private LocationDTO location;
+    private FilterDTO filter;
     private int remainingCount;
+    private int drawCount;
+    private String status;
+    private List<PoiDTO> pois;
+    private List<PoiDTO> remainingPois;
 
-    public static SessionResponse from(DecisionSession session) {
-        SessionResponse response = new SessionResponse();
-        response.setSessionId(session.getSessionId());
-        response.setTotalCount(session.getPool().getTotalCount());
-        response.setRemainingCount(session.getPool().getRemainingCount());
-        return response;
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class LocationDTO {
+        private double lat;
+        private double lng;
+        private String address;
     }
 
-    public String getSessionId() {
-        return sessionId;
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class FilterDTO {
+        private double maxDistance;
+        private double maxPrice;
+        private String category;
+        private boolean onlyOpenNow;
     }
 
-    public void setSessionId(String sessionId) {
-        this.sessionId = sessionId;
-    }
-
-    public int getTotalCount() {
-        return totalCount;
-    }
-
-    public void setTotalCount(int totalCount) {
-        this.totalCount = totalCount;
-    }
-
-    public int getRemainingCount() {
-        return remainingCount;
-    }
-
-    public void setRemainingCount(int remainingCount) {
-        this.remainingCount = remainingCount;
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class PoiDTO {
+        private String id;
+        private String name;
+        private String address;
+        private double distance;
+        private double price;
+        private double rating;
+        private String category;
+        private List<String> tags;
+        private LocationDTO location;
+        private boolean isOpenNow;
     }
 }

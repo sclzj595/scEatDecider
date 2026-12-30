@@ -26,7 +26,7 @@ public class WeightEngine {
         }
 
         double totalWeight = calculateTotalWeight(candidates, preference);
-        
+
         if (totalWeight <= 0) {
             return candidates.get(random.nextInt(candidates.size()));
         }

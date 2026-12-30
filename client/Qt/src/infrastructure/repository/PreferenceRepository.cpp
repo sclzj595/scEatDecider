@@ -1,163 +1,85 @@
 #include "PreferenceRepository.h"
-#include "../../common/constants/AppConstants.h"
-#include <QSqlDatabase>
+#include "SqliteManager.h"
 #include <QSqlQuery>
 #include <QSqlError>
 
 namespace eatdecider {
 namespace infrastructure {
 
-using namespace eatdecider::common;
+PreferenceRepository::PreferenceRepository(SqliteManager* sqlite) : m_sqlite(sqlite) {}
 
-PreferenceRepository::PreferenceRepository(const QString& dbPath) : m_dbPath(dbPath) {}
-
-bool PreferenceRepository::init() {
-    QSqlDatabase db = QSqlDatabase::addDatabase("QSQLITE", "preference_db");
-    db.setDatabaseName(m_dbPath);
-    
-    if (!db.open()) {
+bool PreferenceRepository::save(const PreferenceData& data) {
+    if (!m_sqlite || !m_sqlite->isConnected()) {
         return false;
     }
-    
-    QSqlQuery query(db);
-    QString sql = QString(R"(
-        CREATE TABLE IF NOT EXISTS %1 (
-            id TEXT PRIMARY KEY,
-            userId TEXT,
-            favoriteCategory TEXT,
-            preferredBudget TEXT,
-            maxDistance REAL,
-            enableNotification INTEGER,
-            notificationTime TEXT
-        )
-    )").arg(AppConstants::DB_TABLE_PREFERENCE);
-    
-    return query.exec();
-}
 
-bool PreferenceRepository::save(const domain::Preference& preference) {
-    QSqlDatabase db = QSqlDatabase::database("preference_db");
-    if (!db.isOpen()) {
-        if (!db.open()) return false;
-    }
-    
-    QSqlQuery query(db);
-    QString sql = QString(R"(
-        INSERT OR REPLACE INTO %1 
+    QSqlQuery query;
+    query.prepare(R"(
+        INSERT OR REPLACE INTO preferences 
         (id, userId, favoriteCategory, preferredBudget, maxDistance, enableNotification, notificationTime)
         VALUES (?, ?, ?, ?, ?, ?, ?)
-    )").arg(AppConstants::DB_TABLE_PREFERENCE);
+    )");
     
-    query.prepare(sql);
-    query.addBindValue(QString::fromStdString(preference.id()));
-    query.addBindValue(QString::fromStdString(preference.userId()));
-    query.addBindValue(QString::fromStdString(preference.favoriteCategory()));
-    query.addBindValue(QString::fromStdString(preference.preferredBudget()));
-    query.addBindValue(preference.maxDistance());
-    query.addBindValue(preference.enableNotification() ? 1 : 0);
-    query.addBindValue(QString::fromStdString(preference.notificationTime()));
+    query.addBindValue(data.userId);
+    query.addBindValue(data.userId);
+    query.addBindValue(data.defaultCategory);
+    
+    if (data.defaultBudget >= 0) {
+        query.addBindValue(data.defaultBudget);
+    } else {
+        query.addBindValue(QVariant());
+    }
+    
+    if (data.defaultDistance >= 0) {
+        query.addBindValue(data.defaultDistance);
+    } else {
+        query.addBindValue(QVariant());
+    }
+    
+    query.addBindValue(data.enableNotification ? 1 : 0);
+    query.addBindValue("11:30");
     
     return query.exec();
 }
 
-sc::Result<domain::Preference> PreferenceRepository::findById(const std::string& id) {
-    QSqlDatabase db = QSqlDatabase::database("preference_db");
-    if (!db.isOpen()) {
-        if (!db.open()) return sc::Result<domain::Preference>(sc::Error(sc::ErrorCode::InternalError, "Failed to open database"));
+PreferenceData PreferenceRepository::findById(const QString& userId) {
+    PreferenceData data;
+    
+    if (!m_sqlite || !m_sqlite->isConnected()) {
+        return data;
     }
-    
-    QSqlQuery query(db);
-    QString sql = QString("SELECT * FROM %1 WHERE id = ?").arg(AppConstants::DB_TABLE_PREFERENCE);
-    
-    query.prepare(sql);
-    query.addBindValue(QString::fromStdString(id));
+
+    QSqlQuery query;
+    query.prepare("SELECT * FROM preferences WHERE userId = ?");
+    query.addBindValue(userId);
     
     if (!query.exec() || !query.next()) {
-        return sc::Result<domain::Preference>(sc::Error(sc::ErrorCode::NotFound, "Preference not found"));
+        return data;
     }
+
+    data.userId = query.value("userId").toString();
+    data.defaultCategory = query.value("favoriteCategory").toString();
+    data.defaultBudget = query.value("preferredBudget").toInt();
+    data.defaultDistance = query.value("maxDistance").toInt();
+    data.enableNotification = query.value("enableNotification").toInt() == 1;
     
-    domain::Preference pref;
-    pref.setId(query.value("id").toString().toStdString());
-    pref.setUserId(query.value("userId").toString().toStdString());
-    pref.setFavoriteCategory(query.value("favoriteCategory").toString().toStdString());
-    pref.setPreferredBudget(query.value("preferredBudget").toString().toStdString());
-    pref.setMaxDistance(query.value("maxDistance").toDouble());
-    pref.setEnableNotification(query.value("enableNotification").toInt() == 1);
-    pref.setNotificationTime(query.value("notificationTime").toString().toStdString());
-    
-    return sc::Result<domain::Preference>(std::move(pref));
+    return data;
 }
 
-sc::Result<std::vector<domain::Preference>> PreferenceRepository::findAll() {
-    QSqlDatabase db = QSqlDatabase::database("preference_db");
-    if (!db.isOpen()) {
-        if (!db.open()) return sc::Result<std::vector<domain::Preference>>(sc::Error(sc::ErrorCode::InternalError, "Failed to open database"));
+bool PreferenceRepository::exists(const QString& userId) {
+    if (!m_sqlite || !m_sqlite->isConnected()) {
+        return false;
     }
-    
-    QSqlQuery query(db);
-    QString sql = QString("SELECT * FROM %1").arg(AppConstants::DB_TABLE_PREFERENCE);
-    
-    if (!query.exec()) {
-        return sc::Result<std::vector<domain::Preference>>(sc::Error(sc::ErrorCode::InternalError, query.lastError().text().toStdString()));
-    }
-    
-    std::vector<domain::Preference> preferences;
-    while (query.next()) {
-        domain::Preference pref;
-        pref.setId(query.value("id").toString().toStdString());
-        pref.setUserId(query.value("userId").toString().toStdString());
-        pref.setFavoriteCategory(query.value("favoriteCategory").toString().toStdString());
-        pref.setPreferredBudget(query.value("preferredBudget").toString().toStdString());
-        pref.setMaxDistance(query.value("maxDistance").toDouble());
-        pref.setEnableNotification(query.value("enableNotification").toInt() == 1);
-        pref.setNotificationTime(query.value("notificationTime").toString().toStdString());
-        preferences.push_back(pref);
-    }
-    
-    return sc::Result<std::vector<domain::Preference>>(std::move(preferences));
-}
 
-domain::Preference PreferenceRepository::findByUserId(const std::string& userId) {
-    QSqlDatabase db = QSqlDatabase::database("preference_db");
-    if (!db.isOpen()) {
-        if (!db.open()) return domain::Preference();
-    }
-    
-    QSqlQuery query(db);
-    QString sql = QString("SELECT * FROM %1 WHERE userId = ?").arg(AppConstants::DB_TABLE_PREFERENCE);
-    
-    query.prepare(sql);
-    query.addBindValue(QString::fromStdString(userId));
+    QSqlQuery query;
+    query.prepare("SELECT COUNT(*) FROM preferences WHERE userId = ?");
+    query.addBindValue(userId);
     
     if (!query.exec() || !query.next()) {
-        return domain::Preference();
+        return false;
     }
-    
-    domain::Preference pref;
-    pref.setId(query.value("id").toString().toStdString());
-    pref.setUserId(query.value("userId").toString().toStdString());
-    pref.setFavoriteCategory(query.value("favoriteCategory").toString().toStdString());
-    pref.setPreferredBudget(query.value("preferredBudget").toString().toStdString());
-    pref.setMaxDistance(query.value("maxDistance").toDouble());
-    pref.setEnableNotification(query.value("enableNotification").toInt() == 1);
-    pref.setNotificationTime(query.value("notificationTime").toString().toStdString());
-    
-    return pref;
-}
 
-bool PreferenceRepository::remove(const std::string& id) {
-    QSqlDatabase db = QSqlDatabase::database("preference_db");
-    if (!db.isOpen()) {
-        if (!db.open()) return false;
-    }
-    
-    QSqlQuery query(db);
-    QString sql = QString("DELETE FROM %1 WHERE id = ?").arg(AppConstants::DB_TABLE_PREFERENCE);
-    
-    query.prepare(sql);
-    query.addBindValue(QString::fromStdString(id));
-    
-    return query.exec();
+    return query.value(0).toInt() > 0;
 }
 
 }

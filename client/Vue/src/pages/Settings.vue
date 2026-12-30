@@ -38,7 +38,9 @@ async function savePreference() {
       defaultBudget: preferenceStore.preference.defaultBudget,
       defaultCategory: preferenceStore.preference.defaultCategory,
       theme: preferenceStore.preference.theme,
-      enableNotification: preferenceStore.preference.enableNotification
+      enableNotification: preferenceStore.preference.enableNotification,
+      enableLunchReminder: preferenceStore.preference.enableLunchReminder,
+      enableDinnerReminder: preferenceStore.preference.enableDinnerReminder
     })
     alert('保存成功')
   } catch (error) {
@@ -145,10 +147,10 @@ onMounted(() => {
           <span class="setting-value">⏰ 11:30</span>
           <button
             class="toggle-btn"
-            :class="{ active: preferenceStore.preference.enableNotification }"
-            @click="preferenceStore.updateLocal('enableNotification', !preferenceStore.preference.enableNotification)"
+            :class="{ active: preferenceStore.preference.enableLunchReminder }"
+            @click="preferenceStore.updateLocal('enableLunchReminder', !preferenceStore.preference.enableLunchReminder)"
           >
-            {{ preferenceStore.preference.enableNotification ? '开启' : '关闭' }}
+            {{ preferenceStore.preference.enableLunchReminder ? '开启' : '关闭' }}
           </button>
         </div>
 
@@ -157,10 +159,10 @@ onMounted(() => {
           <span class="setting-value">⏰ 17:30</span>
           <button
             class="toggle-btn"
-            :class="{ active: preferenceStore.preference.enableNotification }"
-            @click="preferenceStore.updateLocal('enableNotification', !preferenceStore.preference.enableNotification)"
+            :class="{ active: preferenceStore.preference.enableDinnerReminder }"
+            @click="preferenceStore.updateLocal('enableDinnerReminder', !preferenceStore.preference.enableDinnerReminder)"
           >
-            {{ preferenceStore.preference.enableNotification ? '开启' : '关闭' }}
+            {{ preferenceStore.preference.enableDinnerReminder ? '开启' : '关闭' }}
           </button>
         </div>
       </div>

@@ -1,7 +1,8 @@
-#ifndef DOMAIN_FILTER_H
-#define DOMAIN_FILTER_H
+#ifndef FILTER_H
+#define FILTER_H
 
-#include <string>
+#include <QString>
+#include <QJsonObject>
 
 namespace eatdecider {
 namespace domain {
@@ -9,37 +10,37 @@ namespace domain {
 class Filter {
 public:
     enum DistanceRange {
-        DISTANCE_500M,
-        DISTANCE_1KM,
-        DISTANCE_2KM,
-        DISTANCE_5KM,
-        DISTANCE_UNLIMITED
+        DISTANCE_UNLIMITED = -1,
+        DISTANCE_500M = 500,
+        DISTANCE_1KM = 1000,
+        DISTANCE_2KM = 2000,
+        DISTANCE_5KM = 5000
     };
 
     enum BudgetRange {
-        BUDGET_LOW,
-        BUDGET_MEDIUM,
-        BUDGET_HIGH,
-        BUDGET_UNLIMITED
+        BUDGET_UNLIMITED = -1,
+        BUDGET_50 = 50,
+        BUDGET_100 = 100,
+        BUDGET_200 = 200
     };
 
     Filter() = default;
 
-    DistanceRange distance() const;
-    BudgetRange budget() const;
-    const std::string& category() const;
+    int maxDistance() const { return m_maxDistance; }
+    int maxBudget() const { return m_maxBudget; }
+    QString category() const { return m_category; }
 
-    void setDistance(DistanceRange distance);
-    void setBudget(BudgetRange budget);
-    void setCategory(const std::string& category);
+    void setMaxDistance(int distance) { m_maxDistance = distance; }
+    void setMaxBudget(int budget) { m_maxBudget = budget; }
+    void setCategory(const QString& category) { m_category = category; }
 
-    double maxDistanceInMeters() const;
-    std::string budgetLabel() const;
+    QJsonObject toJson() const;
+    static Filter fromJson(const QJsonObject& obj);
 
 private:
-    DistanceRange m_distance = DISTANCE_1KM;
-    BudgetRange m_budget = BUDGET_UNLIMITED;
-    std::string m_category;
+    int m_maxDistance = DISTANCE_UNLIMITED;
+    int m_maxBudget = BUDGET_UNLIMITED;
+    QString m_category = "全部";
 };
 
 }

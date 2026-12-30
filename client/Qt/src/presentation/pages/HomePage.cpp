@@ -9,12 +9,14 @@ namespace eatdecider {
 namespace presentation {
 
 HomePage::HomePage(QWidget* parent) : QWidget(parent) {
+    setStyleSheet("background-color: #0A0E17;");
+    
     QVBoxLayout* mainLayout = new QVBoxLayout(this);
     mainLayout->setSpacing(0);
     mainLayout->setContentsMargins(0, 0, 0, 0);
     
     QWidget* headerWidget = new QWidget(this);
-    headerWidget->setStyleSheet("background-color: #0A0E17; padding: 32px 16px;");
+    headerWidget->setStyleSheet("padding: 40px 16px 20px;");
     QVBoxLayout* headerLayout = new QVBoxLayout(headerWidget);
     headerLayout->setSpacing(8);
     
@@ -32,9 +34,9 @@ HomePage::HomePage(QWidget* parent) : QWidget(parent) {
     mainLayout->addWidget(m_filterPanel);
     
     QWidget* contentWidget = new QWidget(this);
-    contentWidget->setStyleSheet("background-color: #0A0E17; padding: 16px;");
+    contentWidget->setStyleSheet("padding: 20px 16px;");
     QVBoxLayout* contentLayout = new QVBoxLayout(contentWidget);
-    contentLayout->setSpacing(16);
+    contentLayout->setSpacing(24);
     
     QWidget* buttonWidget = new QWidget(this);
     QHBoxLayout* buttonLayout = new QHBoxLayout(buttonWidget);

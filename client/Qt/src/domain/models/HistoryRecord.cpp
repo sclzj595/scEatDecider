@@ -3,25 +3,63 @@
 namespace eatdecider {
 namespace domain {
 
-const std::string& HistoryRecord::id() const { return m_id; }
-const std::string& HistoryRecord::poiId() const { return m_poiId; }
-const std::string& HistoryRecord::poiName() const { return m_poiName; }
-const std::string& HistoryRecord::poiCategory() const { return m_poiCategory; }
-double HistoryRecord::poiDistance() const { return m_poiDistance; }
-double HistoryRecord::poiRating() const { return m_poiRating; }
-double HistoryRecord::poiAvgPrice() const { return m_poiAvgPrice; }
-std::chrono::system_clock::time_point HistoryRecord::decisionTime() const { return m_decisionTime; }
-HistoryRecord::FeedbackType HistoryRecord::feedback() const { return m_feedback; }
+HistoryRecord::HistoryRecord(const QString& id, const QString& sessionId,
+                             const QString& poiId, const QString& poiName,
+                             const QString& category, const Location& location,
+                             double rating, int distance, double pricePerPerson,
+                             const QDateTime& chooseTime, FeedbackType feedback)
+    : m_id(id), m_sessionId(sessionId), m_poiId(poiId), m_poiName(poiName),
+      m_category(category), m_location(location), m_rating(rating),
+      m_distance(distance), m_pricePerPerson(pricePerPerson),
+      m_chooseTime(chooseTime), m_feedback(feedback)
+{
+}
 
-void HistoryRecord::setId(const std::string& id) { m_id = id; }
-void HistoryRecord::setPoiId(const std::string& poiId) { m_poiId = poiId; }
-void HistoryRecord::setPoiName(const std::string& poiName) { m_poiName = poiName; }
-void HistoryRecord::setPoiCategory(const std::string& poiCategory) { m_poiCategory = poiCategory; }
-void HistoryRecord::setPoiDistance(double distance) { m_poiDistance = distance; }
-void HistoryRecord::setPoiRating(double rating) { m_poiRating = rating; }
-void HistoryRecord::setPoiAvgPrice(double price) { m_poiAvgPrice = price; }
-void HistoryRecord::setDecisionTime(const std::chrono::system_clock::time_point& time) { m_decisionTime = time; }
-void HistoryRecord::setFeedback(FeedbackType feedback) { m_feedback = feedback; }
+QJsonObject HistoryRecord::toJson() const
+{
+    QJsonObject obj;
+    obj["id"] = m_id;
+    obj["sessionId"] = m_sessionId;
+    obj["poiId"] = m_poiId;
+    obj["poiName"] = m_poiName;
+    obj["category"] = m_category;
+    obj["rating"] = m_rating;
+    obj["distance"] = m_distance;
+    obj["pricePerPerson"] = m_pricePerPerson;
+    obj["chooseTime"] = m_chooseTime.toString(Qt::ISODate);
+    obj["feedback"] = static_cast<int>(m_feedback);
+    obj["location"] = QJsonObject({
+        {"lat", m_location.lat()},
+        {"lng", m_location.lng()},
+        {"address", m_location.address()}
+    });
+    return obj;
+}
+
+HistoryRecord HistoryRecord::fromJson(const QJsonObject& obj)
+{
+    HistoryRecord record;
+    record.m_id = obj["id"].toString();
+    record.m_sessionId = obj["sessionId"].toString();
+    record.m_poiId = obj["poiId"].toString();
+    record.m_poiName = obj["poiName"].toString();
+    record.m_category = obj["poiCategory"].toString();
+    record.m_rating = obj["rating"].toDouble();
+    record.m_distance = obj["distance"].toDouble();
+    record.m_pricePerPerson = obj["price"].toDouble() > 0 ? obj["price"].toDouble() : obj["pricePerPerson"].toDouble();
+    record.m_chooseTime = QDateTime::fromString(obj["chooseTime"].toString(), Qt::ISODate);
+    
+    QString feedbackStr = obj["feedback"].toString();
+    if (!feedbackStr.isEmpty()) {
+        if (feedbackStr == "SATISFIED") record.m_feedback = FEEDBACK_SATISFIED;
+        else if (feedbackStr == "NEUTRAL" || feedbackStr == "NORMAL") record.m_feedback = FEEDBACK_NORMAL;
+        else if (feedbackStr == "UNSATISFIED" || feedbackStr == "DISSATISFIED") record.m_feedback = FEEDBACK_DISSATISFIED;
+    } else {
+        record.m_feedback = static_cast<FeedbackType>(obj["feedback"].toInt());
+    }
+    
+    return record;
+}
 
 }
 }

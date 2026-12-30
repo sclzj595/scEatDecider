@@ -50,6 +50,11 @@ export interface HistoryRecord {
   poiName: string
   poiCategory: string
   chooseTime: string
+  createTime?: string
+  tags?: string[]
+  rating?: number
+  distance?: number
+  price?: number
   feedback?: Feedback
 }
 
@@ -63,4 +68,6 @@ export interface Preference {
   weightMap: Record<string, number>
   theme: 'dark' | 'light'
   enableNotification: boolean
+  enableLunchReminder: boolean
+  enableDinnerReminder: boolean
 }

@@ -2,9 +2,6 @@
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QLabel>
-#include <QLineEdit>
-#include <QSpinBox>
-#include <QCheckBox>
 #include <QPushButton>
 
 namespace eatdecider {
@@ -30,8 +27,8 @@ SettingsDialog::SettingsDialog(QWidget* parent) : QDialog(parent) {
     QLabel* categoryLabel = new QLabel("偏好菜系:", this);
     categoryLabel->setStyleSheet("color: rgba(255,255,255,0.7);");
     
-    QLineEdit* categoryEdit = new QLineEdit(this);
-    categoryEdit->setStyleSheet(R"(
+    m_categoryEdit = new QLineEdit(this);
+    m_categoryEdit->setStyleSheet(R"(
         QLineEdit {
             padding: 8px 12px;
             border-radius: 6px;
@@ -42,7 +39,7 @@ SettingsDialog::SettingsDialog(QWidget* parent) : QDialog(parent) {
     )");
     
     categoryLayout->addWidget(categoryLabel);
-    categoryLayout->addWidget(categoryEdit);
+    categoryLayout->addWidget(m_categoryEdit);
     mainLayout->addWidget(favoriteCategoryWidget);
     
     QWidget* distanceWidget = new QWidget(this);
@@ -52,10 +49,10 @@ SettingsDialog::SettingsDialog(QWidget* parent) : QDialog(parent) {
     QLabel* distanceLabel = new QLabel("最大距离(米):", this);
     distanceLabel->setStyleSheet("color: rgba(255,255,255,0.7);");
     
-    QSpinBox* distanceSpin = new QSpinBox(this);
-    distanceSpin->setRange(100, 10000);
-    distanceSpin->setSingleStep(100);
-    distanceSpin->setStyleSheet(R"(
+    m_distanceSpin = new QSpinBox(this);
+    m_distanceSpin->setRange(100, 10000);
+    m_distanceSpin->setSingleStep(100);
+    m_distanceSpin->setStyleSheet(R"(
         QSpinBox {
             padding: 8px 12px;
             border-radius: 6px;
@@ -66,17 +63,17 @@ SettingsDialog::SettingsDialog(QWidget* parent) : QDialog(parent) {
     )");
     
     distanceLayout->addWidget(distanceLabel);
-    distanceLayout->addWidget(distanceSpin);
+    distanceLayout->addWidget(m_distanceSpin);
     mainLayout->addWidget(distanceWidget);
     
     QWidget* notificationWidget = new QWidget(this);
     QHBoxLayout* notificationLayout = new QHBoxLayout(notificationWidget);
     notificationLayout->setSpacing(12);
     
-    QCheckBox* notificationCheck = new QCheckBox("启用用餐提醒", this);
-    notificationCheck->setStyleSheet("color: rgba(255,255,255,0.7);");
+    m_notificationCheck = new QCheckBox("启用用餐提醒", this);
+    m_notificationCheck->setStyleSheet("color: rgba(255,255,255,0.7);");
     
-    notificationLayout->addWidget(notificationCheck);
+    notificationLayout->addWidget(m_notificationCheck);
     mainLayout->addWidget(notificationWidget);
     
     QWidget* buttonWidget = new QWidget(this);
@@ -118,6 +115,12 @@ SettingsDialog::SettingsDialog(QWidget* parent) : QDialog(parent) {
     
     connect(saveButton, &QPushButton::clicked, this, &SettingsDialog::onSave);
     connect(resetButton, &QPushButton::clicked, this, &SettingsDialog::onReset);
+}
+
+void SettingsDialog::setPreference(const domain::Preference& preference) {
+    m_categoryEdit->setText(QString::fromStdString(preference.favoriteCategory()));
+    m_distanceSpin->setValue(static_cast<int>(preference.maxDistance()));
+    m_notificationCheck->setChecked(preference.enableNotification());
 }
 
 void SettingsDialog::setPreferenceViewModel(application::PreferenceViewModel* viewModel) {

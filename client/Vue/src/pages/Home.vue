@@ -1,37 +1,19 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, inject } from 'vue'
 import { useRouter } from 'vue-router'
 import { useLotteryStore } from '@/stores/lotteryStore'
+import { useLocation } from '@/composables/useLocation'
 import NavigationBar from '@/components/common/NavigationBar.vue'
 import FilterPanel from '@/components/lottery/FilterPanel.vue'
 import type { Filter } from '@/types/domain'
 
 const router = useRouter()
 const lotteryStore = useLotteryStore()
+const { location, locationName, isLoading: isLocating } = useLocation()
 
-const isLocating = ref(false)
+const toast = inject<{ showToast: (message: string, type?: 'error' | 'success' | 'warning' | 'info') => void }>('toast')
+
 const isLoading = ref(false)
-const location = ref<{ lat: number; lng: number } | null>(null)
-
-async function getLocation() {
-  isLocating.value = true
-  try {
-    const response = await new Promise<GeolocationPosition>((resolve, reject) => {
-      navigator.geolocation.getCurrentPosition(resolve, reject, {
-        enableHighAccuracy: true,
-        timeout: 10000
-      })
-    })
-    location.value = {
-      lat: response.coords.latitude,
-      lng: response.coords.longitude
-    }
-  } catch {
-    location.value = { lat: 30.5728, lng: 104.0668 }
-  } finally {
-    isLocating.value = false
-  }
-}
 
 async function startLottery() {
   if (!location.value || isLoading.value) return
@@ -40,8 +22,10 @@ async function startLottery() {
     await lotteryStore.createSession(location.value.lat, location.value.lng)
     await lotteryStore.draw()
     router.push(`/lottery/${lotteryStore.currentSessionId}`)
-  } catch (error) {
-    console.error('Start lottery failed:', error)
+  } catch (err: unknown) {
+    console.error('Start lottery failed:', err)
+    const message = err instanceof Error ? err.message : '抽奖失败，请稍后重试'
+    toast?.showToast(message, 'error')
   } finally {
     isLoading.value = false
   }
@@ -50,10 +34,6 @@ async function startLottery() {
 function handleFilterUpdate(filter: Filter) {
   lotteryStore.filter = filter
 }
-
-onMounted(() => {
-  getLocation()
-})
 </script>
 
 <template>
@@ -72,6 +52,7 @@ onMounted(() => {
           </span>
           <span v-else-if="location" class="located">
             📍 已定位
+            <span v-if="locationName" class="location-name">{{ locationName }}</span>
           </span>
           <span v-else class="not-located">
             📍 定位失败，请检查权限
@@ -134,6 +115,15 @@ onMounted(() => {
 
 .located {
   color: var(--success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+}
+
+.location-name {
+  font-size: 14px;
+  color: var(--text-secondary);
 }
 
 .not-located {

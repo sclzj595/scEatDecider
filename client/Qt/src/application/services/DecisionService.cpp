@@ -1,98 +1,92 @@
 #include "DecisionService.h"
-#include "../../common/constants/AppConstants.h"
-#include "soul/core/uuid.h"
-#include <chrono>
-#include <QJsonDocument>
-#include <QJsonObject>
+#include "../../common/utils/Logger.h"
 
 namespace eatdecider {
 namespace application {
 
-using namespace eatdecider::common;
+DecisionService::DecisionService() {}
 
-DecisionService::DecisionService(QObject* parent) : QObject(parent) {
-    m_httpClient.setTimeout(AppConstants::HTTP_TIMEOUT_MS);
-    m_httpClient.setRetryPolicy(sc::RetryPolicy(AppConstants::HTTP_RETRY_COUNT));
+void DecisionService::init(const QString& dbPath, const QString& apiBaseUrl) {
+    m_apiClient = new infrastructure::ApiClient(apiBaseUrl);
+    m_lotteryEngine = new domain::LotteryEngine();
 }
 
-void DecisionService::init(const QString& dbPath, const QString& serverUrl) {
-    m_baseUrl = serverUrl;
-    m_historyRepository = new infrastructure::HistoryRepository(dbPath);
-    m_historyRepository->init();
+void DecisionService::createSession(const domain::Location& location, const domain::Filter& filter,
+                                   std::function<void(bool, const QString&, const domain::DecisionPool&)> callback)
+{
+    m_apiClient->createSession(location, filter, [this, callback](bool success, const QString& sessionId, const QList<domain::Poi>& pois) {
+        if (success) {
+            domain::DecisionPool pool(sessionId, pois);
+            m_pools[sessionId] = pool;
+            LOG_INFO(QString("Created session %1 with %2 POIs").arg(sessionId).arg(pois.size()));
+            callback(true, sessionId, pool);
+        } else {
+            LOG_ERROR("Failed to create session");
+            callback(false, QString(), domain::DecisionPool());
+        }
+    });
 }
 
-QVariantMap DecisionService::createSession(const domain::Location& location, const domain::Filter& filter) {
-    QVariantMap data;
-    data["lat"] = location.lat();
-    data["lng"] = location.lng();
-    data["distance"] = static_cast<int>(filter.distance());
-    data["budget"] = static_cast<int>(filter.budget());
-    data["category"] = QString::fromStdString(filter.category());
-    return sendRequest("/session", sc::HttpMethod::Post, data);
-}
-
-QVariantMap DecisionService::draw(const std::string& sessionId) {
-    return sendRequest(QString("/session/%1/draw").arg(QString::fromStdString(sessionId)), sc::HttpMethod::Post);
-}
-
-QVariantMap DecisionService::redraw(const std::string& sessionId) {
-    return sendRequest(QString("/session/%1/redraw").arg(QString::fromStdString(sessionId)), sc::HttpMethod::Post);
-}
-
-QVariantMap DecisionService::finishSession(const std::string& sessionId) {
-    return sendRequest(QString("/session/%1/finish").arg(QString::fromStdString(sessionId)), sc::HttpMethod::Post);
-}
-
-QVariantMap DecisionService::cancelSession(const std::string& sessionId) {
-    return sendRequest(QString("/session/%1").arg(QString::fromStdString(sessionId)), sc::HttpMethod::Delete);
-}
-
-QVariantMap DecisionService::getPoolStatus(const std::string& sessionId) {
-    return sendRequest(QString("/session/%1/pool").arg(QString::fromStdString(sessionId)), sc::HttpMethod::Get);
-}
-
-bool DecisionService::saveHistoryRecord(const domain::Poi& poi) {
-    if (!m_historyRepository) return false;
-    
-    domain::HistoryRecord record;
-    record.setId(sc::Uuid::generate());
-    record.setPoiId(poi.id());
-    record.setPoiName(poi.name());
-    record.setPoiCategory(poi.category());
-    record.setPoiDistance(poi.distance());
-    record.setPoiRating(poi.rating());
-    record.setPoiAvgPrice(poi.avgPrice());
-    record.setDecisionTime(std::chrono::system_clock::now());
-    record.setFeedback(domain::HistoryRecord::FEEDBACK_NONE);
-    
-    return m_historyRepository->save(record);
-}
-
-QVariantMap DecisionService::sendRequest(const QString& path, sc::HttpMethod method, 
-                                       const QVariantMap& data) {
-    QString urlStr = m_baseUrl + AppConstants::API_VERSION + path;
-    
-    sc::HttpRequest request(method, QUrl(urlStr));
-    request.addHeader("Content-Type", "application/json");
-    request.addHeader("Accept", "application/json");
-    request.addHeader("X-Client", "Qt");
-    
-    if (!data.isEmpty()) {
-        QJsonDocument doc = QJsonDocument::fromVariant(data);
-        request.setBody(doc.toJson(QJsonDocument::Compact));
+void DecisionService::draw(const QString& sessionId,
+                          std::function<void(bool, const domain::Poi&, const domain::DecisionPool&)> callback)
+{
+    if (!m_pools.contains(sessionId)) {
+        LOG_ERROR(QString("Session %1 not found").arg(sessionId));
+        callback(false, domain::Poi(), domain::DecisionPool());
+        return;
     }
-    
-    auto result = m_httpClient.send(request);
-    if (result.isOk()) {
-        auto response = result.unwrap();
-        QJsonDocument doc = QJsonDocument::fromJson(response.body());
-        return doc.toVariant().toMap();
+
+    domain::DecisionPool& pool = m_pools[sessionId];
+    if (pool.isEmpty()) {
+        LOG_WARN(QString("Pool %1 is empty").arg(sessionId));
+        callback(false, domain::Poi(), pool);
+        return;
     }
-    
-    QVariantMap error;
-    error["success"] = false;
-    error["message"] = "Request failed";
-    return error;
+
+    domain::Poi selected = pool.draw();
+    LOG_INFO(QString("Drew POI %1 from session %2").arg(selected.name()).arg(sessionId));
+    callback(true, selected, pool);
+}
+
+void DecisionService::redraw(const QString& sessionId,
+                            std::function<void(bool, const domain::Poi&, const domain::DecisionPool&)> callback)
+{
+    draw(sessionId, callback);
+}
+
+void DecisionService::finish(const QString& sessionId, const QString& poiId,
+                            std::function<void(bool)> callback)
+{
+    m_apiClient->finishSession(sessionId, poiId, [this, sessionId, callback](bool success) {
+        if (success) {
+            m_pools.remove(sessionId);
+            LOG_INFO(QString("Finished session %1").arg(sessionId));
+        } else {
+            LOG_ERROR(QString("Failed to finish session %1").arg(sessionId));
+        }
+        callback(success);
+    });
+}
+
+void DecisionService::cancel(const QString& sessionId, std::function<void(bool)> callback)
+{
+    m_apiClient->cancelSession(sessionId, [this, sessionId, callback](bool success) {
+        if (success) {
+            m_pools.remove(sessionId);
+            LOG_INFO(QString("Cancelled session %1").arg(sessionId));
+        } else {
+            LOG_ERROR(QString("Failed to cancel session %1").arg(sessionId));
+        }
+        callback(success);
+    });
+}
+
+const QString& DecisionService::getSessionId() const {
+    return m_sessionId;
+}
+
+void DecisionService::setSessionId(const QString& sessionId) {
+    m_sessionId = sessionId;
 }
 
 }

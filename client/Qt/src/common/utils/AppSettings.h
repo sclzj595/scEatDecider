@@ -1,8 +1,8 @@
-#ifndef APP_SETTINGS_H
-#define APP_SETTINGS_H
+#ifndef APPSETTINGS_H
+#define APPSETTINGS_H
 
-#include <QSettings>
 #include <QString>
+#include <QSettings>
 
 namespace eatdecider {
 namespace common {
@@ -32,4 +32,4 @@ private:
 }
 }
 
-#endif
+#endif // APPSETTINGS_H

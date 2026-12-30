@@ -7,6 +7,7 @@
 #include "../../domain/models/Poi.h"
 #include "../../domain/models/Location.h"
 #include "../../domain/models/Filter.h"
+#include "../../domain/models/DecisionPool.h"
 #include "../services/DecisionService.h"
 #include "soul/base/base_view_model.h"
 
@@ -23,6 +24,7 @@ class LotteryViewModel : public sc::BaseViewModel {
     
 public:
     explicit LotteryViewModel(QObject* parent = nullptr);
+    explicit LotteryViewModel(DecisionService* service, QObject* parent = nullptr);
     
     void setDecisionService(DecisionService* service);
     
