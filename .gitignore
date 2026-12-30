@@ -24,3 +24,25 @@ CTestTestfile.cmake
 *.autogen/
 __pycache__/
 *.pyc
+
+# 构建输出（服务端）
+target/
+
+# 本地 AI / IDE 配置与一次性脚本
+.trae/
+.workbuddy/
+*.iml
+server/unknown
+session_repo_content.txt
+write_readme_content.txt
+fix_controller.ps1
+gen_readme.ps1
+gen_readme.py
+rm.py
+tmp_gen.py
+update_repo.py
+update_session_repo.ps1
+write_file.py
+write_file2.py
+write_readme.py
+write_readme_step1.py
